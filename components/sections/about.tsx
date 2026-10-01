@@ -80,7 +80,7 @@ export default function About() {
                                 <BlurReveal key={item.school}>
                                     <div className="bg-background h-full p-8 xl:p-10 flex flex-col gap-3">
                                         <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-muted-foreground/60">
-                                            {item.period} — {item.location}
+                                            {item.period} · {item.location}
                                         </span>
                                         <h4 className="text-2xl font-bold tracking-tight text-foreground leading-tight">
                                             {item.school}

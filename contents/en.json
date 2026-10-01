@@ -22,9 +22,9 @@
         ]
     },
     "about": {
-        "intro": "A developer who builds *real products* with *AI* and turns complex ideas into **clean, scalable software**.",
-        "description": "An *AI/ML-focused* mindset; building end-to-end systems from intelligent backends to polished interfaces, learning through **hands-on experimentation**, and prioritizing ***purposeful code***.",
-        "full": "I'm a Computer Science graduate student at Stevens Institute of Technology (GPA: 3.91). Most recently I was an AI intern at Sport Squad, Inc. (JOOLA), where I built a conversational shopping assistant grounded in live Shopify data, a FastAPI-based product recommendation system, and AI content workflows for marketing.\n\nI've worked across the full stack: React, Next.js, Flask, Node.js on the frontend and backend; TensorFlow, Scikit-learn, OpenAI GPT for machine learning and AI; and Power BI, DAX, and ETL pipelines for data analytics. I've shipped everything from CNN-based image classifiers to multi-page Streamlit AI applications.\n\nBefore that, I was a Graduate Teaching Assistant for CS 555: Agile Methods at Stevens, helping 40+ students with Scrum, Kanban, and sprint planning. Before that, I interned at Tata Consultancy Services building Power BI dashboards and data models for service monitoring.\n\nI don't consider it enough for something to just work. I care about clean architecture, maintainable code, and software that actually solves real problems. My current goal is to keep building at the intersection of AI and full-stack — systems that are both intelligent and intuitive.",
+        "intro": "I build *AI products* end to end, from the model to the part people click on.",
+        "description": "I'm an *AI engineer* and CS grad student at Stevens. I like building the whole thing, from the **model and backend** to the **interface people actually use**.",
+        "full": "I'm a master's student in Computer Science at Stevens Institute of Technology, graduating in 2027.\n\nThis summer I interned at JOOLA (Sport Squad, Inc.), working on AI features for their Shopify store. I built a shopping assistant that answers questions using live product, inventory, and order data, a Paddle Finder that recommends paddles based on a player's preferences, and a few AI workflows for the marketing team.\n\nBefore that I was a teaching assistant for CS 555 (Agile Methods) at Stevens, running office hours for 40+ students. And before grad school, I interned at Tata Consultancy Services building Power BI dashboards for service monitoring.\n\nMost of my own projects sit somewhere between machine learning and full-stack work: a CNN image classifier, a video classification model served through Flask, and a Streamlit study tool built on GPT-4o. I enjoy the part where a model stops living in a notebook and turns into something people can use.\n\nRight now I'm looking for AI/ML, data, or software engineering roles.",
         "education": [
             {
                 "school": "Stevens Institute of Technology",
@@ -70,12 +70,12 @@
     },
     "manifesto": {
         "items": [
-            "INTELLIGENT BY DESIGN",
-            "CLEAN ARCHITECTURE",
-            "SHIP FAST, SHIP RIGHT",
-            "DATA-DRIVEN DECISIONS",
-            "PERFORMANCE WITHOUT COMPROMISE",
-            "BUILD WHAT MATTERS"
+            "LLM APPS",
+            "RETRIEVAL & RAG",
+            "COMPUTER VISION",
+            "FASTAPI & NEXT.JS",
+            "DATA PIPELINES",
+            "SHIPPING REAL THINGS"
         ]
     },
     "stack": {
@@ -131,7 +131,7 @@
         ]
     },
     "projects": {
-        "intro": "A collection of *AI systems*, *full-stack products*, and *data tools* built to solve **real problems**.",
+        "intro": "A few things I've built: *AI apps*, *ML models*, and some **data tools** along the way.",
         "items": [
             {
                 "id": "1",
@@ -139,7 +139,7 @@
                 "category": "AI Application",
                 "year": "2026",
                 "tagline": "Turns lecture PDFs into summaries, flashcards, quizzes, and a spaced-repetition plan.",
-                "description": "A multi-page AI study assistant that transforms lecture notes and PDFs into summaries, flashcards, quizzes, and interactive Q&A — with spaced repetition planning and difficulty-based flashcard tracking.",
+                "description": "A Streamlit app that turns lecture notes and PDFs into summaries, flashcards, quizzes, and Q&A. It also plans review sessions with spaced repetition and keeps track of which flashcards you find hard.",
                 "repo": "https://github.com/arjunreddy0729/ai-study-buddy",
                 "demo": "https://ai-study-buddy-three-psi.vercel.app",
                 "stack": ["Python", "OpenAI GPT-4o", "Streamlit", "PyPDF2", "REST API"],
@@ -194,7 +194,7 @@
                 "category": "Machine Learning",
                 "year": "2026",
                 "tagline": "CNN emoji classifier hitting 94% accuracy with sub-200ms real-time inference.",
-                "description": "Deep learning emoji classifier using CNNs with 94% accuracy across 7 categories. Features real-time GUI prediction with sub-200ms inference latency and full data augmentation pipeline.",
+                "description": "A CNN that sorts emojis into 7 categories with 94% accuracy. You upload an image in a small GUI and get a prediction back in under 200ms, with a full data augmentation pipeline behind it.",
                 "repo": "https://github.com/arjunreddy0729",
                 "stack": ["Python", "TensorFlow", "CNN", "OpenCV", "REST API"],
                 "highlights": [
@@ -248,7 +248,7 @@
                 "category": "Deep Learning",
                 "year": "2024",
                 "tagline": "Spatiotemporal video classification served as a production Flask REST API.",
-                "description": "Spatiotemporal video classification pipeline using ConvLSTM architecture for extracting temporal features from video sequences, deployed as a production-ready Flask REST API.",
+                "description": "A video classifier built on ConvLSTM, so it learns from motion across frames instead of looking at single images. I wrapped the trained model in a Flask REST API so other apps can call it.",
                 "repo": "https://github.com/arjunreddy0729",
                 "stack": ["TensorFlow", "OpenCV", "ConvLSTM", "Flask", "REST API"],
                 "highlights": [
@@ -299,12 +299,12 @@
         ]
     },
     "architecture": {
-        "description": "How the systems are actually put together — from input layer to model to serving.",
+        "description": "How each project is put together, from the input all the way through the model to how it's served.",
         "flow_label": "Pipeline",
         "decisions_title": "Key Engineering Decisions"
     },
     "experience": {
-        "description": "AI engineering, teaching, and data analytics across product, academic, and enterprise teams.",
+        "description": "Where I've worked so far: AI engineering, teaching, and data analytics.",
         "items": [
             {
                 "id": "01",
@@ -325,7 +325,7 @@
             },
             {
                 "id": "02",
-                "role": "Graduate Teaching Assistant — CS 555: Agile Methods",
+                "role": "Graduate Teaching Assistant, CS 555: Agile Methods",
                 "company": "Stevens Institute of Technology",
                 "location": "Hoboken, NJ",
                 "type": "Teaching",
@@ -356,42 +356,42 @@
         ]
     },
     "roadmap": {
-        "description": "A timeline of my journey through computer science, machine learning, and software engineering.",
+        "description": "How I got here, one year at a time.",
         "items": [
             {
                 "id": "01",
                 "year": "2021",
-                "description": "Started my B.Tech in Computer Science & Engineering (AIML) at CVR College of Engineering in Hyderabad. Got introduced to programming fundamentals, data structures, and algorithms.",
+                "description": "Started my B.Tech in Computer Science & Engineering (AIML) at CVR College of Engineering in Hyderabad. This is where I first learned programming, data structures, and algorithms.",
                 "tags": ["C", "Java", "Python"]
             },
             {
                 "id": "02",
                 "year": "2023",
-                "description": "Dove deep into machine learning and AI coursework. Built my first ML models and started experimenting with TensorFlow and Scikit-learn for classification tasks.",
+                "description": "Started taking machine learning seriously. Built my first models and spent a lot of time experimenting with TensorFlow and Scikit-learn on classification problems.",
                 "tags": ["Python", "TensorFlow", "Scikit-learn", "ML"]
             },
             {
                 "id": "03",
                 "year": "2024",
-                "description": "Built the ConvLSTM Video Classification system and Movie Recommendation engine. Joined TCS as a Software Development Intern building Power BI dashboards and ETL pipelines for service monitoring at scale.",
+                "description": "Built a ConvLSTM video classifier and a movie recommendation engine. Joined TCS as an intern, building Power BI dashboards and ETL pipelines for service monitoring.",
                 "tags": ["Power BI", "DAX", "TensorFlow", "Flask"]
             },
             {
                 "id": "04",
                 "year": "2025",
-                "description": "Completed my B.Tech and started my M.S. in Computer Science at Stevens Institute of Technology, moving from Hyderabad to Hoboken and shifting focus toward AI systems and full-stack engineering.",
+                "description": "Finished my B.Tech and moved from Hyderabad to Hoboken to start my M.S. in Computer Science at Stevens, focusing on AI and full-stack engineering.",
                 "tags": ["React", "Next.js", "Stevens", "AI Systems"]
             },
             {
                 "id": "05",
                 "year": "2026",
-                "description": "Became a Graduate Teaching Assistant for CS 555: Agile Methods, then spent the summer at Sport Squad, Inc. (JOOLA) shipping AI-powered tools on the Shopify platform — a retrieval-grounded shopping assistant, a FastAPI recommendation service, and AI content workflows.",
+                "description": "Became a teaching assistant for CS 555 (Agile Methods), then spent the summer at JOOLA building AI tools for their Shopify store: a shopping assistant grounded in live store data, a FastAPI recommendation service, and AI workflows for marketing.",
                 "tags": ["OpenAI", "Generative AI", "Agentic AI", "Shopify"]
             }
         ]
     },
     "certifications": {
-        "description": "Verified coursework in generative AI, prompt engineering, data analytics, cybersecurity, and cloud machine learning.",
+        "description": "Courses and certificates I've completed in generative AI, data analytics, cybersecurity, and cloud ML.",
         "items": [
             {
                 "name": "Claude Code in Action",
@@ -399,7 +399,7 @@
                 "topics": ["Agentic Coding", "Developer Tooling", "AI Workflows"]
             },
             {
-                "name": "Deloitte Australia — Data Analytics Job Simulation",
+                "name": "Deloitte Australia Data Analytics Job Simulation",
                 "issuer": "Deloitte Australia · Forage",
                 "topics": ["Data Analysis", "Forensic Technology", "Business Insight"]
             },
@@ -421,16 +421,16 @@
         ]
     },
     "resume": {
-        "description": "The full record — education, experience, projects, skills, and certifications in one PDF.",
+        "description": "Everything in one PDF: education, experience, projects, skills, and certifications.",
         "file": "/Kadari-Arjun-Reddy-Resume.pdf",
         "filename": "Kadari-Arjun-Reddy-Resume.pdf",
         "role_line": "AI/ML Engineer • Full-Stack Developer • Data Analyst",
         "highlights": ["Python", "TensorFlow", "OpenAI GPT", "React", "Next.js", "Flask", "Power BI", "SQL", "Docker", "AWS"]
     },
     "assistant": {
-        "description": "Ask anything about my projects, stack, experience, or background — this assistant knows the whole portfolio.",
+        "description": "Ask it anything about my projects, experience, or background. It knows everything on this site.",
         "panel_title": "Portfolio AI Assistant",
-        "panel_subtitle": "Trained on Arjun's projects, experience, and resume",
+        "panel_subtitle": "Knows Arjun's projects, experience, and resume",
         "status": "Online",
         "core_states": {
             "idle": "Neural core · Ready",
@@ -438,7 +438,7 @@
             "thinking": "Thinking",
             "answering": "Responding"
         },
-        "greeting": "Hi — I'm Arjun's portfolio assistant. Ask me about his projects, tech stack, experience, education, or what he's looking for next.",
+        "greeting": "Hi! I'm Arjun's portfolio assistant. Ask me about his projects, tech stack, experience, or what he's looking for next.",
         "placeholder": "Ask about projects, architecture, experience...",
         "error": "Something went wrong reaching the assistant. Try asking again.",
         "suggestions": [
@@ -451,10 +451,10 @@
         ]
     },
     "contact": {
-        "description": "Whether it's an AI project, full-stack product, or just connecting over shared interests in tech — I'm always open.",
+        "description": "If you're hiring, working on something interesting in AI, or just want to talk tech, I'd like to hear from you.",
         "email": "arjunreddykadari89@gmail.com",
         "phone": "+1 (551)-358-6240",
-        "location": "Jersey City, NJ — Open to Remote & Onsite"
+        "location": "Jersey City, NJ (open to remote and onsite)"
     },
     "social": {
         "title": "SOCIAL",

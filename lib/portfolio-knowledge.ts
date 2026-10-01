@@ -25,7 +25,7 @@ export function buildKnowledgeBase(): string {
 
     sections.push(
         `EDUCATION\n${education
-            .map((item) => `- ${item.school} — ${item.degree} (${item.grade}), ${item.location}, ${item.period}`)
+            .map((item) => `- ${item.degree} at ${item.school} (${item.grade}), ${item.location}, ${item.period}`)
             .join('\n')}`,
     );
 
@@ -60,7 +60,7 @@ export function buildKnowledgeBase(): string {
                     );
                     parts.push(
                         item.architecture.decisions
-                            .map((decision) => `    Decision — ${decision.title}: ${decision.detail}`)
+                            .map((decision) => `    Decision: ${decision.title}. ${decision.detail}`)
                             .join('\n'),
                     );
                 }
@@ -79,7 +79,7 @@ export function buildKnowledgeBase(): string {
 
     sections.push(
         `CERTIFICATIONS\n${certifications
-            .map((item) => `- ${item.name} (${item.issuer}) — ${item.topics.join(', ')}`)
+            .map((item) => `- ${item.name} (${item.issuer}): ${item.topics.join(', ')}`)
             .join('\n')}`,
     );
 
@@ -101,7 +101,9 @@ Rules:
 - Refer to him as "Arjun". Write in third person.
 - Be concise: two to four sentences, or a short bullet list for multi-part answers. No preamble, no sign-off.
 - Never invent metrics, employers, dates, or technologies.
-- Plain text only — no markdown headers or bold.
+- Plain text only, no markdown headers or bold.
+- Never use em dashes or en dashes. Use commas, periods, colons, or parentheses instead.
+- Write like a person talking, not like marketing copy.
 
 PORTFOLIO DATA
 ${buildKnowledgeBase()}`;
@@ -124,28 +126,28 @@ const INTENTS: Intent[] = [
         keywords: ['study buddy', 'study', 'flashcard', 'quiz', 'pdf', 'gpt-4o', 'streamlit'],
         answer: () => {
             const project = projectByName('study buddy');
-            return `${project.title} (${project.year}) — ${project.description} Built with ${(project.stack ?? []).join(', ')}. Pipeline: ${project.architecture!.flow.join(' → ')}.`;
+            return `${project.title} (${project.year}): ${project.description} Built with ${(project.stack ?? []).join(', ')}. Pipeline: ${project.architecture!.flow.join(' → ')}.`;
         },
     },
     {
         keywords: ['emoji', 'cnn', 'classifier', 'opencv', 'image', 'accuracy', 'augmentation'],
         answer: () => {
             const project = projectByName('emoji');
-            return `${project.title} (${project.year}) — ${project.description} ${project.highlights![1]} Pipeline: ${project.architecture!.flow.join(' → ')}.`;
+            return `${project.title} (${project.year}): ${project.description} ${project.highlights![1]} Pipeline: ${project.architecture!.flow.join(' → ')}.`;
         },
     },
     {
         keywords: ['convlstm', 'video', 'temporal', 'spatiotemporal', 'flask'],
         answer: () => {
             const project = projectByName('convlstm');
-            return `${project.title} (${project.year}) — ${project.description} ${project.architecture!.decisions[0].detail}`;
+            return `${project.title} (${project.year}): ${project.description} ${project.architecture!.decisions[0].detail}`;
         },
     },
     {
         keywords: ['project', 'projects', 'built', 'build', 'portfolio work', 'work on'],
         answer: () =>
             `Arjun has three featured projects:\n${projects
-                .map((item) => `• ${item.title} (${item.category}, ${item.year}) — ${item.tagline ?? item.description}`)
+                .map((item) => `• ${item.title} (${item.category}, ${item.year}): ${item.tagline ?? item.description}`)
                 .join('\n')}`,
     },
     {
@@ -159,20 +161,20 @@ const INTENTS: Intent[] = [
         keywords: ['experience', 'worked', 'job', 'intern', 'tcs', 'tata', 'teaching', 'assistant', 'career'],
         answer: () =>
             `Arjun's experience:\n${experience
-                .map((item) => `• ${item.role} — ${item.company} (${item.period})`)
+                .map((item) => `• ${item.role} at ${item.company} (${item.period})`)
                 .join('\n')}\nAt TCS he shipped 5 Power BI dashboards and cut KPI reporting time by 50%; as a CS 555 TA he supported 40+ students on Scrum and Kanban.`,
     },
     {
         keywords: ['education', 'school', 'university', 'degree', 'gpa', 'college', 'stevens', 'cvr', 'study at', 'graduat'],
         answer: () =>
             `Education:\n${education
-                .map((item) => `• ${item.school} — ${item.degree}, ${item.grade} (${item.period})`)
+                .map((item) => `• ${item.degree} at ${item.school}, ${item.grade} (${item.period})`)
                 .join('\n')}`,
     },
     {
         keywords: ['certification', 'certificate', 'certified', 'course', 'aws academy', 'google cyber'],
         answer: () =>
-            `Certifications:\n${certifications.map((item) => `• ${item.name} — ${item.issuer}`).join('\n')}`,
+            `Certifications:\n${certifications.map((item) => `• ${item.name} (${item.issuer})`).join('\n')}`,
     },
     {
         keywords: ['resume', 'cv', 'download'],
@@ -182,7 +184,7 @@ const INTENTS: Intent[] = [
     {
         keywords: ['hire', 'hiring', 'available', 'availability', 'contact', 'reach', 'email', 'opportunit', 'looking for', 'open to'],
         answer: () =>
-            `Yes — Arjun is open to AI/ML, data, and software engineering roles. He's based in ${content.contact.location}. Reach him at ${content.contact.email} or ${content.contact.phone}.`,
+            `Yes, Arjun is open to AI/ML, data, and software engineering roles. He's based in ${content.contact.location}. You can reach him at ${content.contact.email} or ${content.contact.phone}.`,
     },
     {
         keywords: ['who', 'about', 'yourself', 'himself', 'background', 'introduce'],
