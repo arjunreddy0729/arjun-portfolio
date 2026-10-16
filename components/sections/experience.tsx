@@ -3,6 +3,7 @@
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage } from "@/providers/language-provider";
 import type { ExperienceItem } from "@/types/project";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 
 export default function Experience() {
     const { content } = useLanguage();
@@ -13,7 +14,7 @@ export default function Experience() {
 
                 <div className="flex flex-col gap-4 mb-16 xl:mb-24">
                     <BlurReveal>
-                        <span className="title-counter">[005]</span>
+                        <ChapterLabel chapter="experience" />
                     </BlurReveal>
 
                     <BlurReveal>

@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage, type ContentNode } from "@/providers/language-provider";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 
 type RoadmapItem = {
     id: string;
@@ -49,9 +50,7 @@ export default function Roadmap() {
 
                 <div className="flex flex-col md:items-center mb-24 md:mb-40 gap-4 text-center">
                     <BlurReveal>
-                        <span className="title-counter">
-                            [006]
-                        </span>
+                        <ChapterLabel chapter="roadmap" />
                     </BlurReveal>
 
                     <BlurReveal>

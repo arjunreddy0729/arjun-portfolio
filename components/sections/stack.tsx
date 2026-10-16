@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useLanguage } from "@/providers/language-provider";
 import { BlurReveal } from "@/components/effects/blur-reveal";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 import {
     HoverCard,
     HoverCardContent,
@@ -28,7 +29,7 @@ export default function Stack() {
             <div className="h-full flex flex-col px-container container mx-auto">
                 <div className="flex flex-col gap-4 mb-16">
                     <BlurReveal>
-                        <span className="title-counter">[002]</span>
+                        <ChapterLabel chapter="stack" />
                     </BlurReveal>
 
                     <BlurReveal>

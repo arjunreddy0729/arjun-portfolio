@@ -1,4 +1,15 @@
 {
+    "chapters": {
+        "about": "Who I am",
+        "stack": "What I work with",
+        "projects": "Selected work",
+        "architecture": "Under the hood",
+        "experience": "Where I've worked",
+        "roadmap": "How I got here",
+        "certifications": "Courses & certificates",
+        "assistant": "Ask me anything",
+        "contact": "Say hello"
+    },
     "nav": {
         "home": "Home",
         "about": "About",

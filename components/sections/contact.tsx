@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
 import { BlurReveal } from "@/components/effects/blur-reveal";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 
 type SocialLink = { label: string; href: string };
 
@@ -18,9 +19,7 @@ export default function Contact() {
 
                     <div className="flex flex-col gap-4 mb-16 lg:mb-32">
                         <BlurReveal>
-                            <span className="title-counter">
-                                [009]
-                            </span>
+                            <ChapterLabel chapter="contact" />
                         </BlurReveal>
 
                         <BlurReveal>

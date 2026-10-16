@@ -8,6 +8,8 @@ import { useMediaQuery, BREAKPOINTS } from "@/hooks/use-media-query";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { ProjectModal } from "@/components/modals/project-modal";
 import type { ProjectItem } from "@/types/project";
+import { useRepoStats, timeAgo, isActive } from "@/hooks/use-repo-stats";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 
 export default function Projects() {
     const { content } = useLanguage();
@@ -95,9 +97,7 @@ export default function Projects() {
                     <>
                         <div className="flex flex-col gap-4 px-container mb-10">
                             <BlurReveal>
-                                <span className="title-counter">
-                                    [003]
-                                </span>
+                                <ChapterLabel chapter="projects" />
                             </BlurReveal>
 
                             <BlurReveal>
@@ -133,9 +133,7 @@ export default function Projects() {
                             <div className="flex flex-col gap-4">
 
                                 <BlurReveal>
-                                    <span className="title-counter">
-                                        [003]
-                                    </span>
+                                    <ChapterLabel chapter="projects" />
                                 </BlurReveal>
 
                                 <BlurReveal>
@@ -189,6 +187,50 @@ export default function Projects() {
     );
 }
 
+/** Live language, last commit, and commit count from GitHub; hidden until loaded. */
+function RepoActivity({ repo }: { repo?: string }) {
+    const stats = useRepoStats(repo);
+    if (!stats) return null;
+
+    const items = [
+        stats.language && { label: "Built in", value: stats.language },
+        stats.lastCommit && { label: "Last commit", value: timeAgo(stats.lastCommit) },
+        stats.commits && { label: "Commits", value: String(stats.commits) },
+    ].filter(Boolean) as { label: string; value: string }[];
+
+    if (items.length === 0) return null;
+    const active = isActive(stats.lastCommit);
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-1/2 -translate-y-1/2 left-6 xl:left-12 flex flex-wrap items-end gap-x-8 xl:gap-x-12 gap-y-3"
+        >
+            {items.map((item) => (
+                <div key={item.label} className="flex flex-col gap-1">
+                    <span className="text-[9px] xl:text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground/70">
+                        {item.label}
+                    </span>
+                    <span className="text-sm xl:text-lg font-semibold tracking-tight text-foreground/90">
+                        {item.value}
+                    </span>
+                </div>
+            ))}
+            {active && (
+                <span className="flex items-center gap-2 pb-1 text-[9px] xl:text-[10px] font-mono uppercase tracking-[0.25em] text-foreground/80">
+                    <span className="relative flex w-1.5 h-1.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                        <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-primary" />
+                    </span>
+                    Active
+                </span>
+            )}
+        </motion.div>
+    );
+}
+
 const ProjectCard = React.memo(({ project, onClick }: { project: ProjectItem; onClick?: () => void }) => {
     return (
         <BlurReveal>
@@ -219,6 +261,8 @@ const ProjectCard = React.memo(({ project, onClick }: { project: ProjectItem; on
                                 </span>
                             </div>
                         </div>
+
+                        <RepoActivity repo={project.repo} />
 
                         <h3 className="absolute bottom-6 xl:bottom-12 left-6 xl:left-12 text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tighter uppercase text-foreground opacity-10 group-hover:opacity-100 transition-opacity duration-500 delay-100 pointer-events-none">
                             {project.title}
