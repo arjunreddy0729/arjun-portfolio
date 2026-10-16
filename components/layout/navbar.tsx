@@ -53,16 +53,13 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, [navLinks]);
 
+  // Lock scrolling only while the menu is open. Unlocking on every render
+  // used to undo other locks, like the one the intro holds while it plays.
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
-      lenis?.stop();
-    } else {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-      lenis?.start();
-    }
+    if (!isMobileMenuOpen) return;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    lenis?.stop();
 
     return () => {
       document.body.style.overflow = "";

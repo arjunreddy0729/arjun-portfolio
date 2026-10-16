@@ -4,7 +4,7 @@ import "../globals.css";
 import SmoothScroll from "@/providers/smooth-scroll-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { LanguageProvider } from "@/providers/language-provider";
-import { Preloader } from "@/components/layout/preloader";
+import { TokenIntro, INTRO_SEEN_SCRIPT } from "@/components/layout/token-intro";
 import { CustomCursor } from "@/components/layout/custom-cursor";
 import Navbar from "@/components/layout/navbar";
 import { APP_CONFIG } from "@/lib/constants";
@@ -46,6 +46,9 @@ export default async function LangLayout({
 
   return (
     <html lang={lang} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
+      </head>
       <body className={`${inter.variable} ${syne.variable} ${playfair.variable} font-sans bg-background text-foreground antialiased`}>
         <LanguageProvider lang={lang} dictionary={dictionary} contents={contents}>
           <ThemeProvider
@@ -54,7 +57,11 @@ export default async function LangLayout({
             enableSystem={false}
           >
             <CustomCursor />
-            <Preloader />
+            <TokenIntro />
+            {/* Without JavaScript the intro can't be dismissed, so never show it. */}
+            <noscript>
+              <style>{`.token-intro{display:none!important}`}</style>
+            </noscript>
             <SmoothScroll>
               <Navbar />
               {children}
