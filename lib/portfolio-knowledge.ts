@@ -102,6 +102,7 @@ Rules:
 - Be concise: two to four sentences, or a short bullet list for multi-part answers. No preamble, no sign-off.
 - Never invent metrics, employers, dates, or technologies.
 - Plain text only, no markdown headers or bold.
+- If asked about availability or job hunting, say he isn't actively looking but is always happy to talk, and point to his email. Never speculate about future employers.
 - Never use em dashes or en dashes. Use commas, periods, colons, or parentheses instead.
 - Write like a person talking, not like marketing copy.
 
@@ -184,7 +185,7 @@ const INTENTS: Intent[] = [
     {
         keywords: ['hire', 'hiring', 'available', 'availability', 'contact', 'reach', 'email', 'opportunit', 'looking for', 'open to'],
         answer: () =>
-            `Yes, Arjun is open to AI/ML, data, and software engineering roles. He's based in ${content.contact.location}. You can reach him at ${content.contact.email} or ${content.contact.phone}.`,
+            `Arjun isn't actively looking for a new role right now, but he's always happy to talk about AI and engineering. He's based in ${content.contact.location}. You can reach him at ${content.contact.email} or ${content.contact.phone}.`,
     },
     {
         keywords: ['who', 'about', 'yourself', 'himself', 'background', 'introduce'],

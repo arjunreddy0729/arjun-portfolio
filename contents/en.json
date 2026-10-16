@@ -6,7 +6,7 @@
         "stats": "***AI/ML*** & Full-Stack",
         "cta_primary": "Contact Me",
         "cta_secondary": "View Projects",
-        "availability": "Open to AI/ML, Data & Software Engineering roles",
+        "availability": "Building AI products · Jersey City, NJ",
         "gallery": [
             "/hero-slider/profile.jpeg",
             "/hero-slider/profile-2.jpeg",
@@ -24,7 +24,7 @@
     "about": {
         "intro": "I build *AI products* end to end, from the model to the part people click on.",
         "description": "I'm an *AI engineer* and CS grad student at Stevens. I like building the whole thing, from the **model and backend** to the **interface people actually use**.",
-        "full": "I'm a master's student in Computer Science at Stevens Institute of Technology, graduating in 2027.\n\nThis summer I interned at JOOLA (Sport Squad, Inc.), working on AI features for their Shopify store. I built a shopping assistant that answers questions using live product, inventory, and order data, a Paddle Finder that recommends paddles based on a player's preferences, and a few AI workflows for the marketing team.\n\nBefore that I was a teaching assistant for CS 555 (Agile Methods) at Stevens, running office hours for 40+ students. And before grad school, I interned at Tata Consultancy Services building Power BI dashboards for service monitoring.\n\nMost of my own projects sit somewhere between machine learning and full-stack work: a CNN image classifier, a video classification model served through Flask, and a Streamlit study tool built on GPT-4o. I enjoy the part where a model stops living in a notebook and turns into something people can use.\n\nRight now I'm looking for AI/ML, data, or software engineering roles.",
+        "full": "I'm a master's student in Computer Science at Stevens Institute of Technology, graduating in 2027.\n\nThis summer I interned at JOOLA (Sport Squad, Inc.), working on AI features for their Shopify store. I built a shopping assistant that answers questions using live product, inventory, and order data, a Paddle Finder that recommends paddles based on a player's preferences, and a few AI workflows for the marketing team.\n\nBefore that I was a teaching assistant for CS 555 (Agile Methods) at Stevens, running office hours for 40+ students. And before grad school, I interned at Tata Consultancy Services building Power BI dashboards for service monitoring.\n\nMost of my own projects sit somewhere between machine learning and full-stack work: a CNN image classifier, a video classification model served through Flask, and a Streamlit study tool built on GPT-4o. I enjoy the part where a model stops living in a notebook and turns into something people can use.\n\nOutside of work and classes, I'm usually building something with LLMs, and I'm always happy to talk about it.",
         "education": [
             {
                 "school": "Stevens Institute of Technology",
@@ -62,9 +62,9 @@
     },
     "ticker": {
         "items": [
-            "OPEN TO AI/ML & SOFTWARE ENGINEERING ROLES",
+            "ALWAYS UP FOR TALKING AI & ENGINEERING",
             "M.S. COMPUTER SCIENCE @ STEVENS",
-            "BASED IN HOBOKEN, NJ",
+            "BASED IN JERSEY CITY, NJ",
             "LET'S BUILD SOMETHING"
         ]
     },
@@ -438,7 +438,7 @@
             "thinking": "Thinking",
             "answering": "Responding"
         },
-        "greeting": "Hi! I'm Arjun's portfolio assistant. Ask me about his projects, tech stack, experience, or what he's looking for next.",
+        "greeting": "Hi! I'm Arjun's portfolio assistant. Ask me about his projects, tech stack, experience, or how to get in touch.",
         "placeholder": "Ask about projects, architecture, experience...",
         "error": "Something went wrong reaching the assistant. Try asking again.",
         "suggestions": [
@@ -447,14 +447,14 @@
             "How does the emoji detection model work?",
             "What is his tech stack?",
             "What experience does he have?",
-            "Is he open to opportunities?"
+            "How can I get in touch?"
         ]
     },
     "contact": {
-        "description": "If you're hiring, working on something interesting in AI, or just want to talk tech, I'd like to hear from you.",
+        "description": "Working on something interesting in AI, or just want to talk tech? I'd like to hear from you.",
         "email": "arjunreddykadari89@gmail.com",
         "phone": "+1 (551)-358-6240",
-        "location": "Jersey City, NJ (open to remote and onsite)"
+        "location": "Jersey City, NJ"
     },
     "social": {
         "title": "SOCIAL",
