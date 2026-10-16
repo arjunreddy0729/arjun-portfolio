@@ -81,6 +81,8 @@ export function TokenIntro() {
     const [phase, setPhase] = useState<Phase>("typing");
     const [typed, setTyped] = useState(0);
     const [streamed, setStreamed] = useState(0);
+    /** Citation the visitor is pointing at; lights up its source line. */
+    const [activeSource, setActiveSource] = useState<number | null>(null);
 
     const unlock = useCallback(() => {
         document.body.style.overflow = "";
@@ -246,14 +248,23 @@ export function TokenIntro() {
                                     if (isCitation(token)) {
                                         return (
                                             <Fragment key={index}>
-                                                <motion.sup
-                                                    className="mx-0.5 inline-block rounded-[4px] border border-white/25 px-1 align-super font-mono text-[0.38em] font-medium text-white/70"
-                                                    initial={{ opacity: 0 }}
-                                                    animate={{ opacity: visible ? 1 : 0 }}
+                                                <motion.button
+                                                    type="button"
+                                                    tabIndex={-1}
+                                                    aria-label={`Source ${token.slice(1, -1)}`}
+                                                    onMouseEnter={() => setActiveSource(Number(token.slice(1, -1)))}
+                                                    onMouseLeave={() => setActiveSource(null)}
+                                                    onClick={(event) => event.stopPropagation()}
+                                                    // Raised like a footnote. The badge text is 0.36em, so 1.5em here is
+                                                    // about half a line of the answer.
+                                                    style={{ verticalAlign: "1.5em" }}
+                                                    className={`ml-[0.12em] mr-[0.06em] inline-flex h-[1.05em] min-w-[1.05em] cursor-help items-center justify-center rounded-full px-[0.3em] align-baseline font-mono text-[0.36em] font-semibold leading-none transition-colors duration-200 ${activeSource === Number(token.slice(1, -1)) ? "bg-white text-black" : "bg-white/15 text-white/80 hover:bg-white/30"}`}
+                                                    initial={{ opacity: 0, scale: 0.6 }}
+                                                    animate={visible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
                                                     transition={{ duration: 0.2 }}
                                                 >
                                                     {token.slice(1, -1)}
-                                                </motion.sup>
+                                                </motion.button>
                                                 {cursorHere && <StreamCursor />}
                                             </Fragment>
                                         );
@@ -284,10 +295,12 @@ export function TokenIntro() {
                                 {SOURCES.map((source, i) => (
                                     <motion.li
                                         key={source}
-                                        className="flex gap-3"
+                                        className={`flex items-center gap-3 transition-colors duration-200 ${activeSource === i + 1 ? "text-white" : ""}`}
                                         variants={{ hidden: { opacity: 0, x: -6 }, shown: { opacity: 1, x: 0 } }}
                                     >
-                                        <span className="text-white/30">[{i + 1}]</span>
+                                        <span className={`inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold leading-none transition-colors duration-200 ${activeSource === i + 1 ? "bg-white text-black" : "bg-white/15 text-white/80"}`}>
+                                            {i + 1}
+                                        </span>
                                         {source}
                                     </motion.li>
                                 ))}
