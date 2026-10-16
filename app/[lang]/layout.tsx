@@ -46,10 +46,11 @@ export default async function LangLayout({
 
   return (
     <html lang={lang} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
-      </head>
       <body className={`${inter.variable} ${syne.variable} ${playfair.variable} font-sans bg-background text-foreground antialiased`}>
+        {/* First thing in <body>, so it runs before the intro is painted. A
+            hand-written <head> script collided with Next's own head scripts
+            during hydration. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
         <LanguageProvider lang={lang} dictionary={dictionary} contents={contents}>
           <ThemeProvider
             attribute="class"
