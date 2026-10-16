@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeSwitcher from "@/components/widgets/theme-switcher";
 import { useLanguage } from "@/providers/language-provider";
@@ -12,27 +12,7 @@ export default function Navbar() {
   const { content } = useLanguage();
   const lenis = useLenis();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [screenWidth, setScreenWidth] = useState(1920);
-  const [containerWidth, setContainerWidth] = useState(1280);
-  const [scrollHeight, setScrollHeight] = useState(800);
-  const dummyRef = useRef<HTMLDivElement>(null);
-
-  const { scrollY } = useScroll();
-
-  const bgOpacity = useTransform(scrollY, (val) => Math.min(val / scrollHeight, 1));
-  const backdropBlur = useTransform(scrollY, (val) => Math.min(val / scrollHeight, 1) * 16);
-  const backdropFilter = useMotionTemplate`blur(${backdropBlur}px)`;
-
-  const py = useTransform(scrollY, (val) => {
-    const ratio = Math.min(val / scrollHeight, 1);
-    return 24 - ratio * 12;
-  });
-
-  const startWidth = Math.max(screenWidth, containerWidth);
-  const navMaxWidth = useTransform(scrollY, (val) => {
-    const ratio = Math.min(val / scrollHeight, 1);
-    return startWidth - ratio * (startWidth - containerWidth);
-  });
+  const [active, setActive] = useState<string>("");
 
   const navLinks = useMemo(() => [
     { name: content.nav.home, href: "#home" },
@@ -47,24 +27,31 @@ export default function Navbar() {
     { name: content.nav.contact, href: "#contact" },
   ], [content.nav]);
 
+  // The short list shown in the desktop pill; the mobile menu keeps every section.
+  const pillLinks = useMemo(() => [
+    { name: content.nav.projects, href: "#projects" },
+    { name: content.nav.experience, href: "#experience" },
+    { name: content.nav.about, href: "#about" },
+    { name: content.nav.assistant, href: "#assistant" },
+  ], [content.nav]);
+
+  // Highlight whichever section occupies the middle band of the viewport.
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      setScreenWidth(window.innerWidth);
-      setScrollHeight(window.innerHeight);
-
-      const updateDimensions = () => {
-        setScreenWidth(window.innerWidth);
-        setScrollHeight(window.innerHeight);
-        if (dummyRef.current) {
-          setContainerWidth(dummyRef.current.getBoundingClientRect().width);
-        }
-      };
-
-      updateDimensions();
-      window.addEventListener("resize", updateDimensions);
-      return () => window.removeEventListener("resize", updateDimensions);
-    }
-  }, []);
+    const ids = navLinks.map((link) => link.href.slice(1)).filter((id) => id !== "home");
+    const visible = new Map<string, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
+        setActive(ids.find((id) => visible.get(id)) ?? "");
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [navLinks]);
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -112,71 +99,67 @@ export default function Navbar() {
   };
 
   return (
-    <motion.header
-      style={{
-        paddingTop: py,
-        paddingBottom: py,
-      }}
-      className="fixed top-0 left-0 right-0 z-[100] transition-colors duration-300"
-    >
-      <div ref={dummyRef} className="container invisible absolute pointer-events-none -z-50" />
-
-      <motion.div
-        style={{
-          opacity: bgOpacity,
-          backdropFilter,
-          WebkitBackdropFilter: backdropFilter,
-        }}
-        className="absolute inset-0 bg-background/75 border-b border-border/40 -z-10 pointer-events-none"
-      />
-
-      <motion.nav
-        style={{
-          maxWidth: navMaxWidth,
-        }}
-        className="mx-auto px-container flex items-center justify-between w-full"
+    <header className="fixed top-0 left-0 right-0 z-[100] flex justify-center px-4 pt-4 sm:pt-5 pointer-events-none">
+      <nav
+        aria-label="Main"
+        className="pointer-events-auto flex items-center gap-1 rounded-full border border-border/60 bg-background/70 backdrop-blur-xl p-1.5 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.45)]"
       >
         <Link
           href="#home"
           onClick={(e) => scrollToSection(e, "#home")}
-          className="relative z-[110] flex items-center gap-2 group"
+          aria-label="Back to top"
+          className="relative z-[110] flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background text-[11px] font-black tracking-tight transition-transform duration-300 hover:scale-105"
         >
-          <span className="text-xl sm:text-2xl font-black tracking-tighter uppercase text-foreground transition-all duration-300 group-hover:opacity-70">
-            Arjun
-          </span>
+          AR
         </Link>
 
-        <div className="hidden xl:flex items-center gap-8">
-          <ul className="flex items-center gap-6">
-            {navLinks.map((link) => (
-              <li key={link.name}>
+        <ul className="hidden md:flex items-center">
+          {pillLinks.map((link) => {
+            const isActive = active === link.href.slice(1);
+            return (
+              <li key={link.href} className="relative">
+                {isActive && (
+                  <motion.span
+                    layoutId="pill-active"
+                    className="absolute inset-0 rounded-full bg-secondary/60"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
                 <Link
                   href={link.href}
                   onClick={(e) => scrollToSection(e, link.href)}
-                  className="relative text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground group py-2"
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative block px-4 py-2 text-[13px] font-medium transition-colors ${isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   {link.name}
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-foreground transition-all duration-300 group-hover:w-full" />
                 </Link>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+        </ul>
 
-          <div className="flex items-center gap-3">
-            <ThemeSwitcher />
-          </div>
+        <Link
+          href="#contact"
+          onClick={(e) => scrollToSection(e, "#contact")}
+          className="hidden md:block rounded-full bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-85"
+        >
+          {content.nav.contact}
+        </Link>
+
+        <div className="hidden md:flex items-center pl-1">
+          <ThemeSwitcher />
         </div>
 
-        <div className="flex xl:hidden items-center gap-4">
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="relative z-[110] p-2 text-foreground focus:outline-none"
-            aria-label="Toggle Menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </motion.nav>
+        <button
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="md:hidden relative z-[110] flex h-9 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-foreground focus:outline-none"
+          aria-label="Toggle Menu"
+          aria-expanded={isMobileMenuOpen}
+        >
+          {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          Menu
+        </button>
+      </nav>
 
       <AnimatePresence>
         {isMobileMenuOpen && (
@@ -185,7 +168,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[90] bg-background xl:hidden flex flex-col h-[100dvh] w-screen"
+            className="fixed inset-0 z-[90] bg-background md:hidden flex flex-col h-[100dvh] w-screen pointer-events-auto"
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(var(--primary-rgb),0.05),transparent)] pointer-events-none" />
             <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
@@ -231,6 +214,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

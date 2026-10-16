@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage } from "@/providers/language-provider";
 import type { ProjectItem } from "@/types/project";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 
 export default function Architecture() {
     const { content } = useLanguage();
@@ -26,7 +27,7 @@ export default function Architecture() {
 
                 <div className="flex flex-col gap-4 mb-16">
                     <BlurReveal>
-                        <span className="title-counter">[004]</span>
+                        <ChapterLabel chapter="architecture" />
                     </BlurReveal>
 
                     <BlurReveal>

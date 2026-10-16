@@ -8,6 +8,7 @@ import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage } from "@/providers/language-provider";
 import dynamic from "next/dynamic";
 import type { CoreMode } from "@/components/effects/neural-core";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 
 // Below the fold, so Three.js loads only after hydration.
 const NeuralCore = dynamic(() => import("@/components/effects/neural-core"), { ssr: false });
@@ -83,7 +84,7 @@ export default function Assistant() {
 
                 <div className="flex flex-col gap-4 mb-16">
                     <BlurReveal>
-                        <span className="title-counter">[008]</span>
+                        <ChapterLabel chapter="assistant" />
                     </BlurReveal>
 
                     <BlurReveal>

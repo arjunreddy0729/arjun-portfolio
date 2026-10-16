@@ -4,6 +4,7 @@ import { Download, ShieldCheck } from "lucide-react";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage } from "@/providers/language-provider";
 import type { CertificationItem } from "@/types/project";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 
 export default function Credentials() {
     const { content } = useLanguage();
@@ -14,7 +15,7 @@ export default function Credentials() {
 
                 <div className="flex flex-col gap-4 mb-16">
                     <BlurReveal>
-                        <span className="title-counter">[007]</span>
+                        <ChapterLabel chapter="certifications" />
                     </BlurReveal>
 
                     <BlurReveal>

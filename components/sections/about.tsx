@@ -7,6 +7,7 @@ import { useState } from "react";
 import { AboutModal } from "@/components/modals/about-modal";
 import { HangingProfile } from "@/components/widgets/hanging-profile";
 import type { EducationItem } from "@/types/project";
+import { ChapterLabel } from "@/components/layout/chapter-label";
 
 export default function About() {
     const { content } = useLanguage();
@@ -21,9 +22,7 @@ export default function About() {
                         <div className="flex flex-col gap-4 sticky top-32">
 
                             <BlurReveal>
-                                <span className="title-counter">
-                                    [001]
-                                </span>
+                                <ChapterLabel chapter="about" />
                             </BlurReveal>
 
                             <BlurReveal>
