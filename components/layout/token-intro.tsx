@@ -9,7 +9,7 @@ import { useLenis } from "@/providers/smooth-scroll-provider";
 export const SEEN_KEY = "token-intro-seen";
 
 /**
- * Runs in <head> before first paint. Returning visitors get a class that
+ * Runs at the top of <body>, before first paint. Returning visitors get a class that
  * hides the intro in CSS, so they never see a flash of it, even in a
  * background tab where animation frames are paused.
  */
