@@ -240,3 +240,13 @@
   }
 
 }
+
+/* Returning visitors skip the token intro; set before first paint in layout.tsx. */
+.intro-seen .token-intro {
+  display: none !important;
+}
+
+/* While the intro's answer flies into place, the real headline waits. */
+.intro-playing #home h1 {
+  opacity: 0;
+}
