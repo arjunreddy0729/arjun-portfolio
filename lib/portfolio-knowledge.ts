@@ -131,23 +131,16 @@ const INTENTS: Intent[] = [
         },
     },
     {
-        keywords: ['emoji', 'cnn', 'classifier', 'opencv', 'image', 'accuracy', 'augmentation'],
+        keywords: ['enterpriseiq', 'enterprise', 'rag', 'retrieval', 'permission', 'pgvector', 'citation', 'hybrid search'],
         answer: () => {
-            const project = projectByName('emoji');
-            return `${project.title} (${project.year}): ${project.description} ${project.highlights![1]} Pipeline: ${project.architecture!.flow.join(' → ')}.`;
-        },
-    },
-    {
-        keywords: ['convlstm', 'video', 'temporal', 'spatiotemporal', 'flask'],
-        answer: () => {
-            const project = projectByName('convlstm');
+            const project = projectByName('enterpriseiq');
             return `${project.title} (${project.year}): ${project.description} ${project.architecture!.decisions[0].detail}`;
         },
     },
     {
         keywords: ['project', 'projects', 'built', 'build', 'portfolio work', 'work on'],
         answer: () =>
-            `Arjun has three featured projects:\n${projects
+            `Arjun has ${projects.length} featured projects:\n${projects
                 .map((item) => `• ${item.title} (${item.category}, ${item.year}): ${item.tagline ?? item.description}`)
                 .join('\n')}`,
     },
