@@ -16,7 +16,7 @@
         ],
         "metrics": [
             { "value": "3.91", "suffix": "/4.0", "label": "Graduate GPA" },
-            { "value": "94", "suffix": "%", "label": "CNN Model Accuracy" },
+            { "value": "308", "suffix": "", "label": "RAG Tests Passing" },
             { "value": "40", "suffix": "+", "label": "Students Taught" },
             { "value": "5", "suffix": "", "label": "BI Dashboards Shipped" }
         ]
@@ -24,7 +24,7 @@
     "about": {
         "intro": "I build *AI products* end to end, from the model to the part people click on.",
         "description": "I'm an *AI engineer* and CS grad student at Stevens. I like building the whole thing, from the **model and backend** to the **interface people actually use**.",
-        "full": "I'm a master's student in Computer Science at Stevens Institute of Technology, graduating in 2027.\n\nThis summer I interned at JOOLA (Sport Squad, Inc.), working on AI features for their Shopify store. I built a shopping assistant that answers questions using live product, inventory, and order data, a Paddle Finder that recommends paddles based on a player's preferences, and a few AI workflows for the marketing team.\n\nBefore that I was a teaching assistant for CS 555 (Agile Methods) at Stevens, running office hours for 40+ students. And before grad school, I interned at Tata Consultancy Services building Power BI dashboards for service monitoring.\n\nMost of my own projects sit somewhere between machine learning and full-stack work: a CNN image classifier, a video classification model served through Flask, and a Streamlit study tool built on GPT-4o. I enjoy the part where a model stops living in a notebook and turns into something people can use.\n\nOutside of work and classes, I'm usually building something with LLMs, and I'm always happy to talk about it.",
+        "full": "I'm a master's student in Computer Science at Stevens Institute of Technology, graduating in 2027.\n\nThis summer I interned at JOOLA (Sport Squad, Inc.), working on AI features for their Shopify store. I built a shopping assistant that answers questions using live product, inventory, and order data, a Paddle Finder that recommends paddles based on a player's preferences, and a few AI workflows for the marketing team.\n\nBefore that I was a teaching assistant for CS 555 (Agile Methods) at Stevens, running office hours for 40+ students. And before grad school, I interned at Tata Consultancy Services building Power BI dashboards for service monitoring.\n\nMost of my own projects are about making LLMs trustworthy enough to use: EnterpriseIQ, a RAG platform that enforces document permissions inside the retrieval query and checks every citation, and a Streamlit study tool built on GPT-4o. I enjoy the part where a model stops living in a notebook and turns into something people can use.\n\nOutside of work and classes, I'm usually building something with LLMs, and I'm always happy to talk about it.",
         "education": [
             {
                 "school": "Stevens Institute of Technology",
@@ -131,10 +131,65 @@
         ]
     },
     "projects": {
-        "intro": "A few things I've built: *AI apps*, *ML models*, and some **data tools** along the way.",
+        "intro": "A few things I've built: *RAG systems* and *AI apps*, with the numbers to back them up.",
         "items": [
             {
                 "id": "1",
+                "title": "EnterpriseIQ",
+                "category": "RAG Platform",
+                "year": "2026",
+                "tagline": "Permission-aware enterprise RAG that cites its sources, declines when the evidence isn't there, and never leaks a restricted document.",
+                "description": "A RAG platform for company documents. Employees ask questions in plain English and get answers with citations to the exact passage each claim came from. Access control is enforced inside the retrieval query itself, so a user can never pull back a document they aren't allowed to read. Everything runs locally except the Claude call that writes the answer.",
+                "repo": "https://github.com/arjunreddy0729/enterpriseiq",
+                "stack": ["Python", "FastAPI", "PostgreSQL", "pgvector", "Sentence Transformers", "Claude", "Docker"],
+                "highlights": [
+                    "Hybrid retrieval that fuses pgvector search with Postgres full-text search using reciprocal rank fusion, with the access check applied inside the SQL query as a GIN-indexed array overlap instead of filtering results afterwards. Zero permission leaks, recall@3 of 1.00, and MRR of 0.98 on a 34-question benchmark.",
+                    "The model never names a source. Passages are numbered on the server, every citation is checked against that mapping, and unknown ones are stripped, so a made-up citation can't reach the user. Grounding checks and two abstention points correctly declined 11 of 11 unanswerable questions with 0 wrong refusals on 23 answerable ones.",
+                    "Built an evaluation harness for recall, precision, MRR, nDCG, citation precision, and grounding, then used it to show a cross-encoder reranker added no accuracy for 54x the latency on this corpus, so it ships turned off."
+                ],
+                "metrics": [
+                    { "value": "0", "label": "Permission leaks" },
+                    { "value": "1.00", "label": "Recall@3" },
+                    { "value": "11/11", "label": "Correct abstentions" }
+                ],
+                "architecture": {
+                    "flow": ["Question + Identity", "Access Predicate", "Keyword + Vector Search", "RRF Fusion", "Claude + Citation Checks"],
+                    "layers": [
+                        {
+                            "title": "Ingestion",
+                            "subtitle": "Structure-aware chunking",
+                            "items": ["Heading-path prefixes", "No split code or tables", "BGE embeddings (local)", "ACLs copied onto chunks"]
+                        },
+                        {
+                            "title": "Storage",
+                            "subtitle": "PostgreSQL 16",
+                            "items": ["pgvector HNSW", "Weighted tsvector (GIN)", "int[] ACL (GIN)", "Query logs"]
+                        },
+                        {
+                            "title": "Retrieval",
+                            "subtitle": "Hybrid + RRF",
+                            "items": ["Keyword top 50", "Vector top 50", "ACL filter in SQL", "Rank fusion, k = 60"]
+                        },
+                        {
+                            "title": "Generation",
+                            "subtitle": "Claude",
+                            "items": ["Numbered passages", "Citation validation", "Grounding check", "Abstention sentinel"]
+                        },
+                        {
+                            "title": "Evaluation",
+                            "subtitle": "Custom harness",
+                            "items": ["Recall / MRR / nDCG", "Leak tests", "Abstention accuracy", "Before/after diffs"]
+                        }
+                    ],
+                    "decisions": [
+                        { "title": "Filter Inside the Query", "detail": "Fetching the top 20 and dropping what the user can't see means restricted text has already left the database, and recall quietly collapses for the most restricted users. One indexed predicate in the WHERE clause avoids both." },
+                        { "title": "Fuse on Rank, Not Score", "detail": "Cosine similarity and ts_rank_cd live on different scales, and normalizing them breaks when one retriever returns noise. Ranks are comparable by construction, so RRF needs no tuning." },
+                        { "title": "Confidence as a Band", "detail": "Answers come back as high, medium, or low confidence, never a percentage. A percentage claims a calibration nobody has measured." }
+                    ]
+                }
+            },
+            {
+                "id": "2",
                 "title": "AI Study Buddy",
                 "category": "AI Application",
                 "year": "2026",
@@ -185,114 +240,6 @@
                     "decisions": [
                         { "title": "Structured JSON Prompts", "detail": "Forcing a JSON schema on generation makes quiz output parseable and repeatable instead of free-text that breaks the UI." },
                         { "title": "Streamlit Multi-Page", "detail": "Page-per-mode keeps summary, flashcards, quiz, and Q&A state isolated without a separate frontend framework." }
-                    ]
-                }
-            },
-            {
-                "id": "2",
-                "title": "Emoji Detection System",
-                "category": "Machine Learning",
-                "year": "2026",
-                "tagline": "CNN emoji classifier hitting 94% accuracy with sub-200ms real-time inference.",
-                "description": "A CNN that sorts emojis into 7 categories with 94% accuracy. You upload an image in a small GUI and get a prediction back in under 200ms, with a full data augmentation pipeline behind it.",
-                "repo": "https://github.com/arjunreddy0729",
-                "stack": ["Python", "TensorFlow", "CNN", "OpenCV", "REST API"],
-                "highlights": [
-                    "Trained a Convolutional Neural Network with data augmentation to classify 7 emoji categories, reaching 94% accuracy on F1-score evaluation.",
-                    "Streamlined image preprocessing by 60% with batch normalization and optimized OpenCV transforms for resizing, normalization, and augmentation.",
-                    "Deployed behind an interactive GUI for user-uploaded prediction, delivering real-time inference under 200ms latency."
-                ],
-                "metrics": [
-                    { "value": "94%", "label": "F1 accuracy" },
-                    { "value": "<200ms", "label": "Inference latency" },
-                    { "value": "7", "label": "Emoji classes" }
-                ],
-                "architecture": {
-                    "flow": ["Image Input", "OpenCV Preprocessing", "Augmentation", "CNN + BatchNorm", "GUI Prediction"],
-                    "layers": [
-                        {
-                            "title": "Input",
-                            "subtitle": "User Upload",
-                            "items": ["Image upload", "Format validation", "GUI capture", "Batch input"]
-                        },
-                        {
-                            "title": "Preprocessing",
-                            "subtitle": "OpenCV",
-                            "items": ["Resizing", "Normalization", "Color transforms", "60% faster pipeline"]
-                        },
-                        {
-                            "title": "Augmentation",
-                            "subtitle": "TensorFlow",
-                            "items": ["Rotation", "Flips", "Zoom / shift", "Class balancing"]
-                        },
-                        {
-                            "title": "Model",
-                            "subtitle": "CNN",
-                            "items": ["Conv blocks", "Batch normalization", "Dropout", "7-class softmax"]
-                        },
-                        {
-                            "title": "Serving",
-                            "subtitle": "Interactive GUI",
-                            "items": ["Real-time predict", "<200ms latency", "Confidence scores", "REST endpoint"]
-                        }
-                    ],
-                    "decisions": [
-                        { "title": "Batch Normalization", "detail": "Stabilizes training on a small, augmented dataset and lets the network converge at a higher learning rate." },
-                        { "title": "Augmentation First", "detail": "Rotation, flip, and zoom variants prevent the CNN from memorizing a limited set of emoji renderings." }
-                    ]
-                }
-            },
-            {
-                "id": "3",
-                "title": "ConvLSTM Video Classification",
-                "category": "Deep Learning",
-                "year": "2024",
-                "tagline": "Spatiotemporal video classification served as a production Flask REST API.",
-                "description": "A video classifier built on ConvLSTM, so it learns from motion across frames instead of looking at single images. I wrapped the trained model in a Flask REST API so other apps can call it.",
-                "repo": "https://github.com/arjunreddy0729",
-                "stack": ["TensorFlow", "OpenCV", "ConvLSTM", "Flask", "REST API"],
-                "highlights": [
-                    "ConvLSTM architecture captures both spatial and temporal features across video frame sequences rather than classifying frames in isolation.",
-                    "OpenCV frame-extraction pipeline samples, resizes, and normalizes sequences into fixed-length tensors ready for training.",
-                    "Packaged as a Flask REST API so the trained model can be called as a service instead of run from a notebook."
-                ],
-                "metrics": [
-                    { "value": "ConvLSTM", "label": "Architecture" },
-                    { "value": "REST", "label": "Serving layer" },
-                    { "value": "2024", "label": "Built" }
-                ],
-                "architecture": {
-                    "flow": ["Video Input", "OpenCV Frame Sampling", "Sequence Tensors", "ConvLSTM Network", "Flask REST API"],
-                    "layers": [
-                        {
-                            "title": "Input",
-                            "subtitle": "Video Files",
-                            "items": ["Upload / path", "Codec handling", "Frame count check", "Class labels"]
-                        },
-                        {
-                            "title": "Extraction",
-                            "subtitle": "OpenCV",
-                            "items": ["Frame sampling", "Resizing", "Normalization", "Fixed-length windows"]
-                        },
-                        {
-                            "title": "Sequencing",
-                            "subtitle": "NumPy Tensors",
-                            "items": ["Frame stacking", "Padding", "Train/test split", "Batch generation"]
-                        },
-                        {
-                            "title": "Model",
-                            "subtitle": "ConvLSTM",
-                            "items": ["Spatial conv layers", "Temporal LSTM gates", "Dropout", "Softmax head"]
-                        },
-                        {
-                            "title": "Serving",
-                            "subtitle": "Flask",
-                            "items": ["REST endpoints", "Model loading", "JSON responses", "Production-ready"]
-                        }
-                    ],
-                    "decisions": [
-                        { "title": "ConvLSTM over CNN", "detail": "Frame-by-frame CNNs lose motion. ConvLSTM cells keep convolutional structure while carrying state across the sequence." },
-                        { "title": "Flask API Layer", "detail": "Wrapping the model in REST endpoints makes it callable from any client instead of locked inside a training notebook." }
                     ]
                 }
             }
@@ -373,7 +320,7 @@
             {
                 "id": "03",
                 "year": "2024",
-                "description": "Built a ConvLSTM video classifier and a movie recommendation engine. Joined TCS as an intern, building Power BI dashboards and ETL pipelines for service monitoring.",
+                "description": "Built a movie recommendation engine. Joined TCS as an intern, building Power BI dashboards and ETL pipelines for service monitoring.",
                 "tags": ["Power BI", "DAX", "TensorFlow", "Flask"]
             },
             {
@@ -444,7 +391,7 @@
         "suggestions": [
             "What is Arjun working on right now?",
             "Tell me about the AI Study Buddy",
-            "How does the emoji detection model work?",
+            "How does EnterpriseIQ keep restricted documents private?",
             "What is his tech stack?",
             "What experience does he have?",
             "How can I get in touch?"
