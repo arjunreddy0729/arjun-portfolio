@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, AnimatePresence } from "framer-motion";
+import { Fragment, useCallback, useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { PRELOADER_DONE_EVENT } from "@/components/layout/preloader";
 import { useLenis } from "@/providers/smooth-scroll-provider";
 
@@ -9,35 +10,40 @@ import { useLenis } from "@/providers/smooth-scroll-provider";
 export const SEEN_KEY = "token-intro-seen";
 
 /**
- * Runs at the top of <body>, before first paint. Returning visitors get a class that
- * hides the intro in CSS, so they never see a flash of it, even in a
- * background tab where animation frames are paused.
+ * Runs at the top of <body>, before first paint. Returning visitors get a
+ * class that hides the intro in CSS, so they never see a flash of it.
  */
 export const INTRO_SEEN_SCRIPT = `try{if(sessionStorage.getItem("${SEEN_KEY}")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}`;
 
 const PROMPT = "who is arjun reddy?";
 
-/** The answer as a model would tokenize it, one line per headline line. */
-const TOKENS: string[][] = [
-    ["AR", "JUN", " RED", "DY"],
-    ["AI", " ENGINE", "ER"],
-];
-const TOKEN_COUNT = TOKENS.flat().length;
-
-const TYPE_MS = 32;
-const TOKEN_MS = 120;
 /**
- * Hard ceiling on the whole intro. Animation frames pause in background
- * tabs, which would stall the landing; timers still fire, so this always
- * gets the visitor onto the page.
+ * The answer, tokenized roughly the way a model would split it. Strings in
+ * square brackets render as citation markers pointing at SOURCES.
  */
-const MAX_INTRO_MS = 7000;
+const ANSWER: string[] = [
+    "An", " AI", " engineer", "[1]", " who", " builds", " systems", " that", " cite", " their", " sources", "[2]", ",",
+    " say", " “I", " don", "’t", " know”", " when", " the", " evidence", " isn", "’t", " there", "[2]", ",",
+    " and", " work", " on", " live", ",", " messy", ",", " real", "-world", " data", "[3]", ".",
+];
 
-type Phase = "typing" | "streaming" | "landing" | "done";
+const SOURCES = [
+    "M.S. Computer Science · Stevens Institute of Technology",
+    "EnterpriseIQ · permission-aware RAG platform",
+    "JOOLA · AI shopping assistant on live Shopify data",
+];
+
+const TYPE_MS = 34;
+const TOKEN_MS = 52;
+/** Exit animation length; a timer ends it, so it also completes in background tabs. */
+const LEAVE_MS = 700;
+
+type Phase = "typing" | "streaming" | "ready" | "leaving" | "done";
+type Destination = "profile" | "journey";
 
 function announceReveal() {
     // Same signal the old preloader sent, so the hyperspace field drops out
-    // of warp as the answer lands in the headline.
+    // of warp as the site appears.
     document.documentElement.dataset.preloaded = "true";
     window.dispatchEvent(new Event(PRELOADER_DONE_EVENT));
 }
@@ -50,98 +56,79 @@ function seenThisSession() {
     }
 }
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
 function markSeen() {
     try {
         sessionStorage.setItem(SEEN_KEY, "1");
     } catch {}
 }
 
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const isCitation = (token: string) => /^\[\d\]$/.test(token);
+
 /**
- * An LLM-style entrance: a prompt types itself, the answer streams in token
- * by token with the token boundaries showing, then the answer flies into
- * place as the hero headline.
+ * An LLM-style entrance: a prompt types itself, and the answer streams in
+ * token by token with citations, the way a grounded RAG system answers.
+ * The visitor then chooses where to go: the profile, or straight to the
+ * journey timeline.
  *
- * Plays on its own in about three seconds; any key, click, or scroll skips
- * it. Returning visitors in the same session and reduced-motion users skip
- * it entirely, and the page underneath is fully rendered HTML throughout.
+ * Any key or click during playback fast-forwards to the finished answer.
+ * Returning visitors in the same session and reduced-motion users skip it,
+ * and the page underneath is fully rendered HTML throughout.
  */
 export function TokenIntro() {
     const lenis = useLenis();
     const [phase, setPhase] = useState<Phase>("typing");
     const [typed, setTyped] = useState(0);
     const [streamed, setStreamed] = useState(0);
-    const answerRef = useRef<HTMLDivElement>(null);
-    const skipped = useRef(false);
-
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-    const scale = useMotionValue(1);
 
     const unlock = useCallback(() => {
-        // The answer has landed; show the real headline in its place.
-        document.documentElement.classList.remove("intro-playing");
         document.body.style.overflow = "";
         document.documentElement.style.overflow = "";
         lenis?.start();
     }, [lenis]);
 
-    /** Jump straight to the page. */
-    const skip = useCallback(() => {
-        if (skipped.current) return;
-        skipped.current = true;
-        markSeen();
-        announceReveal();
-        unlock();
-        setPhase("done");
-    }, [unlock]);
+    /** Skip the playback and show the finished answer with its buttons. */
+    const fastForward = useCallback(() => {
+        setTyped(PROMPT.length);
+        setStreamed(ANSWER.length);
+        setPhase((current) => (current === "typing" || current === "streaming" ? "ready" : current));
+    }, []);
 
-    // Fly the streamed answer onto the real headline, then get out of the way.
-    const land = useCallback(async () => {
-        const answer = answerRef.current;
-        const headline = document.querySelector("#home h1");
-        if (skipped.current) return;
-        setPhase("landing");
-        announceReveal();
+    const leave = useCallback(
+        (destination: Destination) => {
+            if (phase === "leaving" || phase === "done") return;
+            setPhase("leaving");
+            announceReveal();
+            unlock();
+            window.setTimeout(() => {
+                setPhase("done");
+                if (destination !== "journey") return;
+                const target = document.getElementById("roadmap");
+                if (!target) return;
+                if (lenis) lenis.scrollTo(target, { offset: -80, duration: 2.2 });
+                else target.scrollIntoView({ behavior: "smooth" });
+            }, LEAVE_MS);
+        },
+        [phase, lenis, unlock],
+    );
 
-        if (answer && headline) {
-            const from = answer.getBoundingClientRect();
-            const to = headline.getBoundingClientRect();
-            const ease = [0.76, 0, 0.24, 1] as const;
-            await Promise.all([
-                animate(x, to.left - from.left, { duration: 0.85, ease }),
-                animate(y, to.top - from.top, { duration: 0.85, ease }),
-                animate(scale, to.width / from.width, { duration: 0.85, ease }),
-            ]);
-        }
-        if (skipped.current) return;
-        skipped.current = true;
-        markSeen();
-        unlock();
-        setPhase("done");
-    }, [scale, unlock, x, y]);
-
-    // The sequence itself.
+    // The playback.
     useEffect(() => {
-        if (seenThisSession()) {
-            // Deferred so the state change isn't made synchronously in the effect.
-            // A timer, not a frame, because frames are paused in background tabs.
-            const id = window.setTimeout(skip, 0);
-            return () => window.clearTimeout(id);
-        }
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            const id = window.setTimeout(skip, 0);
+        const skipEntirely =
+            seenThisSession() || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (skipEntirely) {
+            // A timer rather than a synchronous update inside the effect.
+            const id = window.setTimeout(() => {
+                announceReveal();
+                setPhase("done");
+            }, 0);
             return () => window.clearTimeout(id);
         }
 
         // Marked at the start, so reloading mid-intro doesn't replay it.
         markSeen();
-        const safety = window.setTimeout(skip, MAX_INTRO_MS);
-
         window.scrollTo(0, 0);
-        // Hides the real headline so it doesn't double up with the answer in flight.
-        document.documentElement.classList.add("intro-playing");
         document.body.style.overflow = "hidden";
         document.documentElement.style.overflow = "hidden";
         lenis?.stop();
@@ -149,128 +136,209 @@ export function TokenIntro() {
         let cancelled = false;
         (async () => {
             await wait(350);
-            for (let i = 1; i <= PROMPT.length && !cancelled && !skipped.current; i++) {
-                setTyped(i);
+            for (let i = 1; i <= PROMPT.length; i++) {
+                if (cancelled) return;
+                setTyped((current) => Math.max(current, i));
                 await wait(TYPE_MS);
             }
-            await wait(260);
-            if (cancelled || skipped.current) return;
-            setPhase("streaming");
-            for (let i = 1; i <= TOKEN_COUNT && !cancelled && !skipped.current; i++) {
-                setStreamed(i);
+            await wait(280);
+            if (cancelled) return;
+            setPhase((current) => (current === "typing" ? "streaming" : current));
+            for (let i = 1; i <= ANSWER.length; i++) {
+                if (cancelled) return;
+                setStreamed((current) => Math.max(current, i));
                 await wait(TOKEN_MS);
             }
-            await wait(450);
-            if (!cancelled) await land();
+            await wait(250);
+            if (!cancelled) setPhase((current) => (current === "streaming" ? "ready" : current));
         })();
 
         return () => {
             cancelled = true;
-            window.clearTimeout(safety);
-            document.documentElement.classList.remove("intro-playing");
         };
-    }, [land, lenis, skip]);
+    }, [lenis]);
 
-    // Any key, click, or scroll skips. Scrolling is swallowed while the intro
-    // plays, since smooth scrolling would otherwise move the page underneath.
+    // Keys fast-forward while playing; Enter continues once the answer is in.
+    // Scrolling counts as wanting the page. Smooth scrolling ignores the CSS
+    // overflow lock, so wheel and touch are swallowed while the intro is up.
     useEffect(() => {
-        if (phase === "done" || phase === "landing") return;
-        const onSkip = (event: Event) => {
+        if (phase === "leaving" || phase === "done") return;
+        const options = { passive: false, capture: true } as const;
+
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === "Tab") return;
+            if (phase === "ready") {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    leave("profile");
+                }
+                // Enter and Space reach the focused button as usual.
+                return;
+            }
+            event.preventDefault();
+            fastForward();
+        };
+        const onScroll = (event: Event) => {
             event.preventDefault();
             event.stopPropagation();
-            skip();
+            leave("profile");
         };
-        const options = { passive: false, capture: true } as const;
-        window.addEventListener("keydown", onSkip, options);
-        window.addEventListener("pointerdown", onSkip, options);
-        window.addEventListener("wheel", onSkip, options);
-        window.addEventListener("touchmove", onSkip, options);
-        return () => {
-            window.removeEventListener("keydown", onSkip, options);
-            window.removeEventListener("pointerdown", onSkip, options);
-            window.removeEventListener("wheel", onSkip, options);
-            window.removeEventListener("touchmove", onSkip, options);
-        };
-    }, [phase, skip]);
 
-    let tokenIndex = 0;
+        window.addEventListener("keydown", onKey, options);
+        window.addEventListener("wheel", onScroll, options);
+        window.addEventListener("touchmove", onScroll, options);
+        return () => {
+            window.removeEventListener("keydown", onKey, options);
+            window.removeEventListener("wheel", onScroll, options);
+            window.removeEventListener("touchmove", onScroll, options);
+        };
+    }, [phase, fastForward, leave]);
+
+    const playing = phase === "typing" || phase === "streaming";
+    const answered = phase === "ready" || phase === "leaving";
 
     return (
         <AnimatePresence>
             {phase !== "done" && (
                 <motion.div
                     key="token-intro"
-                    aria-hidden="true"
-                    // Only catches clicks while the prompt and answer play. Once it is
-                    // landing or fading out, clicks pass through to the page.
-                    className={`token-intro fixed inset-0 z-[200] ${phase === "typing" || phase === "streaming" ? "pointer-events-auto" : "pointer-events-none"}`}
-                    exit={{ opacity: 0, transition: { duration: 0.25 } }}
+                    role="dialog"
+                    aria-label="Introduction"
+                    // Clicks pass through as soon as the visitor has chosen.
+                    className={`token-intro fixed inset-0 z-[200] ${phase === "leaving" ? "pointer-events-none" : "pointer-events-auto"}`}
+                    onClick={playing ? fastForward : undefined}
+                    initial={false}
+                    animate={{ opacity: phase === "leaving" ? 0 : 1 }}
+                    transition={{ duration: LEAVE_MS / 1000, ease: [0.65, 0, 0.35, 1] }}
+                    exit={{ opacity: 0, transition: { duration: 0.15 } }}
                 >
+                    <div className="absolute inset-0 bg-[#050505]" />
+
                     <motion.div
-                        className="absolute inset-0 bg-[#050505]"
-                        animate={{ opacity: phase === "landing" ? 0 : 1 }}
-                        transition={{ duration: 0.7, ease: "easeInOut" }}
-                    />
+                        className="relative flex h-full w-full flex-col justify-center px-container md:px-16"
+                        initial={false}
+                        animate={phase === "leaving" ? { y: -40, filter: "blur(8px)" } : { y: 0, filter: "blur(0px)" }}
+                        transition={{ duration: LEAVE_MS / 1000, ease: [0.65, 0, 0.35, 1] }}
+                    >
+                        <div className="max-w-4xl">
+                            {/* The prompt. */}
+                            <div className="mb-8 flex items-center gap-3 font-mono text-sm md:text-base text-white/60">
+                                <span className="text-white/30">&gt;</span>
+                                <span>{PROMPT.slice(0, typed)}</span>
+                                {phase === "typing" && <span className="inline-block h-4 w-2 bg-white/70 animate-pulse" />}
+                            </div>
 
-                    <div className="absolute inset-0 flex flex-col items-start justify-center px-container md:px-16">
-                        {/* The prompt. */}
-                        <motion.div
-                            className="mb-8 flex items-center gap-3 font-mono text-sm md:text-base text-white/60"
-                            animate={{ opacity: phase === "landing" ? 0 : 1 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <span className="text-white/30">&gt;</span>
-                            <span>{PROMPT.slice(0, typed)}</span>
-                            {phase === "typing" && <span className="inline-block h-4 w-2 bg-white/70 animate-pulse" />}
-                        </motion.div>
+                            {/* Model label. */}
+                            <motion.div
+                                className="mb-4 flex items-center gap-2 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-white/35"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: phase === "typing" ? 0 : 1 }}
+                            >
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/50" />
+                                Answer · grounded in {SOURCES.length} sources
+                            </motion.div>
 
-                        {/* The answer, styled like the headline it becomes. */}
-                        <motion.div
-                            ref={answerRef}
-                            style={{ x, y, scale, transformOrigin: "0 0" }}
-                            className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-[0.85] uppercase whitespace-nowrap"
-                        >
-                            {TOKENS.map((line, lineIndex) => (
-                                <div key={lineIndex} className={lineIndex === 0 ? "text-white" : "text-white/80"}>
-                                    {line.map((token) => {
-                                        const index = ++tokenIndex;
-                                        const visible = index <= streamed;
+                            {/* The answer, streamed token by token. */}
+                            <p className="text-2xl sm:text-3xl md:text-[2.6rem] font-semibold leading-[1.25] tracking-tight text-white">
+                                {ANSWER.map((token, index) => {
+                                    const visible = index < streamed;
+                                    const cursorHere = phase === "streaming" && index === streamed - 1;
+                                    if (isCitation(token)) {
                                         return (
+                                            <Fragment key={index}>
+                                                <motion.sup
+                                                    className="mx-0.5 inline-block rounded-[4px] border border-white/25 px-1 align-super font-mono text-[0.38em] font-medium text-white/70"
+                                                    initial={{ opacity: 0 }}
+                                                    animate={{ opacity: visible ? 1 : 0 }}
+                                                    transition={{ duration: 0.2 }}
+                                                >
+                                                    {token.slice(1, -1)}
+                                                </motion.sup>
+                                                {cursorHere && <StreamCursor />}
+                                            </Fragment>
+                                        );
+                                    }
+                                    return (
+                                        <Fragment key={index}>
                                             <motion.span
-                                                key={index}
-                                                className="relative inline-block whitespace-pre"
-                                                initial={{ opacity: 0, filter: "blur(6px)" }}
-                                                animate={visible ? { opacity: 1, filter: "blur(0px)" } : { opacity: 0, filter: "blur(6px)" }}
-                                                transition={{ duration: 0.25 }}
+                                                className="whitespace-pre-wrap"
+                                                initial={{ opacity: 0, filter: "blur(4px)" }}
+                                                animate={visible ? { opacity: 1, filter: "blur(0px)" } : { opacity: 0, filter: "blur(4px)" }}
+                                                transition={{ duration: 0.22 }}
                                             >
                                                 {token}
-                                                {/* Token boundary: shows how a model splits the name, then fades. */}
-                                                <motion.span
-                                                    className="pointer-events-none absolute inset-y-[-6%] inset-x-[-2%] rounded-[3px] border border-white/40 bg-white/[0.04]"
-                                                    initial={{ opacity: 0 }}
-                                                    animate={
-                                                        visible && phase === "streaming"
-                                                            ? { opacity: [0, 1, 0.35] }
-                                                            : { opacity: 0 }
-                                                    }
-                                                    transition={{ duration: 0.6 }}
-                                                />
                                             </motion.span>
-                                        );
-                                    })}
-                                </div>
-                            ))}
-                        </motion.div>
+                                            {cursorHere && <StreamCursor />}
+                                        </Fragment>
+                                    );
+                                })}
+                            </p>
 
-                        <motion.span
-                            className="mt-10 font-mono text-[10px] uppercase tracking-[0.3em] text-white/25"
-                            animate={{ opacity: phase === "landing" ? 0 : 1 }}
-                        >
-                            Press any key to skip
-                        </motion.span>
-                    </div>
+                            {/* Sources, like a RAG system's citations. */}
+                            <motion.ol
+                                className="mt-8 flex flex-col gap-1.5 font-mono text-[11px] md:text-xs text-white/45"
+                                initial="hidden"
+                                animate={answered ? "shown" : "hidden"}
+                                variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.08 } } }}
+                            >
+                                {SOURCES.map((source, i) => (
+                                    <motion.li
+                                        key={source}
+                                        className="flex gap-3"
+                                        variants={{ hidden: { opacity: 0, x: -6 }, shown: { opacity: 1, x: 0 } }}
+                                    >
+                                        <span className="text-white/30">[{i + 1}]</span>
+                                        {source}
+                                    </motion.li>
+                                ))}
+                            </motion.ol>
+
+                            {/* The choice. */}
+                            <motion.div
+                                className="mt-10 flex flex-wrap items-center gap-3"
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={answered ? { opacity: 1, y: 0, transition: { delay: 0.3, duration: 0.5 } } : { opacity: 0, y: 8 }}
+                            >
+                                {answered && (
+                                    <>
+                                        <button
+                                            type="button"
+                                            autoFocus
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+                                                leave("profile");
+                                            }}
+                                            className="group flex h-12 cursor-pointer items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-black transition-transform duration-300 hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60"
+                                        >
+                                            View his profile
+                                            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+                                                leave("journey");
+                                            }}
+                                            className="flex h-12 cursor-pointer items-center rounded-full border border-white/20 px-6 text-sm font-medium text-white/80 transition-colors duration-300 hover:border-white/50 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/60"
+                                        >
+                                            Follow his journey
+                                        </button>
+                                    </>
+                                )}
+                            </motion.div>
+                        </div>
+
+                        <span className="absolute bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-white/25">
+                            {playing ? "Click or press any key to skip ahead" : "Press enter to continue"}
+                        </span>
+                    </motion.div>
                 </motion.div>
             )}
         </AnimatePresence>
     );
+}
+
+/** Block cursor riding the end of the stream. */
+function StreamCursor() {
+    return <span className="ml-1 inline-block h-[0.8em] w-[0.42em] translate-y-[0.1em] bg-white/70 animate-pulse" />;
 }
