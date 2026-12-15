@@ -24,14 +24,14 @@
     "about": {
         "intro": "I build *AI products* end to end, from the model to the part people click on.",
         "description": "I'm an *AI engineer* and CS grad student at Stevens. I like building the whole thing, from the **model and backend** to the **interface people actually use**.",
-        "full": "I'm a master's student in Computer Science at Stevens Institute of Technology, graduating in 2027.\n\nThis summer I interned at JOOLA (Sport Squad, Inc.), working on AI features for their Shopify store. I built a shopping assistant that answers questions using live product, inventory, and order data, a Paddle Finder that recommends paddles based on a player's preferences, and a few AI workflows for the marketing team.\n\nBefore that I was a teaching assistant for CS 555 (Agile Methods) at Stevens, running office hours for 40+ students. And before grad school, I interned at Tata Consultancy Services building Power BI dashboards for service monitoring.\n\nMost of my own projects are about making LLMs trustworthy enough to use: EnterpriseIQ, a RAG platform that enforces document permissions inside the retrieval query and checks every citation, and a Streamlit study tool built on GPT-4o. I enjoy the part where a model stops living in a notebook and turns into something people can use.\n\nOutside of work and classes, I'm usually building something with LLMs, and I'm always happy to talk about it.",
+        "full": "I'm a master's student in Computer Science at Stevens Institute of Technology, graduating in December 2026.\n\nThis summer I interned at JOOLA (Sport Squad, Inc.), working on AI features for their Shopify store. I built a shopping assistant that answers questions using live product, inventory, and order data, a Paddle Finder that recommends paddles based on a player's preferences, and a few AI workflows for the marketing team.\n\nBefore that I was a teaching assistant for CS 555 (Agile Methods) at Stevens, running office hours for 40+ students. And before grad school, I interned at Tata Consultancy Services building Power BI dashboards for service monitoring.\n\nMost of my own projects are about making LLMs trustworthy enough to use: EnterpriseIQ, a RAG platform that enforces document permissions inside the retrieval query and checks every citation, and a Streamlit study tool built on GPT-4o. I enjoy the part where a model stops living in a notebook and turns into something people can use.\n\nOutside of work and classes, I'm usually building something with LLMs, and I'm always happy to talk about it.",
         "education": [
             {
                 "school": "Stevens Institute of Technology",
                 "degree": "M.S. Computer Science",
                 "grade": "GPA 3.91 / 4.0",
                 "location": "Hoboken, NJ",
-                "period": "Expected 2027"
+                "period": "Expected Dec 2026"
             },
             {
                 "school": "CVR College of Engineering",
