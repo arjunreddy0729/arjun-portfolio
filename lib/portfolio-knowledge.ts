@@ -1,14 +1,37 @@
 import 'server-only';
 import content from '@/contents/en.json';
-import type { CertificationItem, EducationItem, ExperienceItem, ProjectItem } from '@/types/project';
+import { getProjects } from '@/lib/projects';
+import type { CertificationItem, EducationItem, ExperienceItem, ProjectItem, SkillGroup } from '@/types/project';
 
 /** Strips the inline markdown emphasis markers used by the content files. */
 const plain = (value: string) => value.replace(/\*+/g, '');
 
-const projects = content.projects.items as ProjectItem[];
+const projects = getProjects();
+const skills = content.stack.items as SkillGroup[];
 const experience = content.experience.items as ExperienceItem[];
 const education = content.about.education as EducationItem[];
 const certifications = content.certifications.items as CertificationItem[];
+
+const usedIn = (ids: number[]) =>
+    ids.map((id) => content.stack.sources.find((source) => source.id === id)!.label).join(', ');
+
+function describeProject(item: ProjectItem): string {
+    const { problem, steps, decisions, results, experiment, limits } = item.case_study;
+    const lines = [
+        `- ${item.title} (${item.category}, ${item.year})`,
+        `    ${item.description}`,
+        `    Stack: ${item.stack.join(', ')}`,
+        ...problem.map((point) => `    Problem: ${point.title}. ${point.detail}`),
+        ...steps.map((step, index) => `    Step ${index + 1}: ${step.title}. ${step.detail}`),
+        ...decisions.map((decision) => `    Decision: ${decision.title}. ${decision.detail}`),
+        ...results.map((result) => `    Result: ${result.value} ${result.label} (${result.note})`),
+        ...limits.map((limit) => `    Known limit: ${limit}`),
+        `    Repository: ${item.repo}`,
+    ];
+    if (experiment) lines.push(`    Experiment: ${experiment.title}. ${experiment.detail} ${experiment.footnote}`);
+    if (item.demo) lines.push(`    Live demo: ${item.demo}`);
+    return lines.join('\n');
+}
 
 /**
  * The full portfolio, flattened into prose. Used as the system context for the
@@ -21,7 +44,7 @@ export function buildKnowledgeBase(): string {
         `IDENTITY\nName: Kadari Arjun Reddy. Location: ${content.contact.location}. Email: ${content.contact.email}. Phone: ${content.contact.phone}.\nGitHub: ${content.social.items[0].href}. LinkedIn: ${content.social.items[1].href}.`,
     );
 
-    sections.push(`ABOUT\n${content.about.full}`);
+    sections.push(`ABOUT\n${content.about.body.join('\n')}`);
 
     sections.push(
         `EDUCATION\n${education
@@ -33,7 +56,9 @@ export function buildKnowledgeBase(): string {
         `EXPERIENCE\n${experience
             .map(
                 (item) =>
-                    `- ${item.role} at ${item.company} (${item.location}), ${item.period}${item.current ? ' [CURRENT ROLE]' : ''}\n${item.points
+                    `- ${item.role} at ${item.company} (${item.location}), ${item.period}${item.current ? ' [CURRENT ROLE]' : ''}. ${item.focus}.\n${(item.roles ?? [])
+                        .map((role) => `    Title: ${role.title} (${role.period})\n`)
+                        .join('')}${item.points
                         .map((point) => `    * ${point}`)
                         .join('\n')}\n    Technologies: ${item.tags.join(', ')}`,
             )
@@ -41,40 +66,13 @@ export function buildKnowledgeBase(): string {
     );
 
     sections.push(
-        `PROJECTS\n${projects
-            .map((item) => {
-                const parts = [
-                    `- ${item.title} (${item.category}, ${item.year})`,
-                    `    ${item.description}`,
-                    `    Stack: ${(item.stack ?? []).join(', ')}`,
-                ];
-                if (item.highlights?.length) {
-                    parts.push(item.highlights.map((point) => `    * ${point}`).join('\n'));
-                }
-                if (item.architecture) {
-                    parts.push(`    Pipeline: ${item.architecture.flow.join(' -> ')}`);
-                    parts.push(
-                        item.architecture.layers
-                            .map((layer) => `    Layer ${layer.title} (${layer.subtitle}): ${layer.items.join(', ')}`)
-                            .join('\n'),
-                    );
-                    parts.push(
-                        item.architecture.decisions
-                            .map((decision) => `    Decision: ${decision.title}. ${decision.detail}`)
-                            .join('\n'),
-                    );
-                }
-                if (item.repo) parts.push(`    Repository: ${item.repo}`);
-                if (item.demo) parts.push(`    Live demo: ${item.demo}`);
-                return parts.join('\n');
-            })
-            .join('\n')}`,
+        `PROJECTS\n${projects.map(describeProject).join('\n')}`,
     );
 
     sections.push(
-        `SKILLS\n${content.stack.items
-            .map((category) => `- ${category.title}: ${category.items.map((entry) => entry.name).join(', ')}`)
-            .join('\n')}`,
+        `SKILLS (and where each was used)\n${skills
+            .map((group) => `- ${group.title}: ${group.items.map((skill) => `${skill.name} (${usedIn(skill.used_in)})`).join(', ')}`)
+            .join('\n')}\n- ${content.stack.also_title}: ${content.stack.also.join(', ')}`,
     );
 
     sections.push(
@@ -84,11 +82,11 @@ export function buildKnowledgeBase(): string {
     );
 
     sections.push(
-        `TIMELINE\n${content.roadmap.items.map((item) => `- ${item.year}: ${item.description}`).join('\n')}`,
+        `TIMELINE\n${content.roadmap.items.map((item) => `- ${item.year}: ${item.title}. ${item.description}`).join('\n')}`,
     );
 
     sections.push(
-        `CURRENTLY EXPLORING\n${content.about.focus.join(', ')}\n\nCOURSEWORK\n${content.about.coursework.join(', ')}`,
+        `GRADUATE COURSEWORK\n${content.about.coursework.join(', ')}`,
     );
 
     return sections.map(plain).join('\n\n');
@@ -114,84 +112,118 @@ type Intent = {
     answer: () => string;
 };
 
-const currentRole = experience.find((item) => item.current) ?? experience[0];
-const projectByName = (name: string) => projects.find((item) => item.title.toLowerCase().includes(name))!;
+const projectBySlug = (slug: string) => projects.find((item) => item.slug === slug)!;
+const REACH_HIM = `You can reach him at ${content.contact.email} or ${content.contact.phone}.`;
+const roleAt = (company: string) => experience.find((item) => item.company.includes(company))!;
+const studies = education[0];
+
+const describe = (project: ProjectItem) =>
+    `${project.title}: ${project.description} Built with ${project.stack.join(', ')}.`;
 
 const INTENTS: Intent[] = [
     {
-        keywords: ['now', 'currently', 'current', 'today', 'these days', 'right now', 'joola', 'sport squad'],
+        keywords: ['now', 'currently', 'current', 'today', 'these days', 'right now', 'lately'],
         answer: () =>
-            `Arjun is currently a ${currentRole.role} at ${currentRole.company} (${currentRole.period}). ${currentRole.points[0]} He also builds AI chatbots, recommendation systems, and workflow automation into Shopify applications.`,
+            `Arjun just finished his master's in Computer Science at Stevens (${studies.grade}) and is a course assistant there. The rest of his time goes into his own AI products, mainly ${projects.map((item) => item.title).join(' and ')}.`,
     },
     {
-        keywords: ['study buddy', 'study', 'flashcard', 'quiz', 'pdf', 'gpt-4o', 'streamlit'],
+        keywords: ['joola', 'joola intern', 'at joola', 'sport squad', 'shopify', 'paddle'],
         answer: () => {
-            const project = projectByName('study buddy');
-            return `${project.title} (${project.year}): ${project.description} Built with ${(project.stack ?? []).join(', ')}. Pipeline: ${project.architecture!.flow.join(' → ')}.`;
+            const role = roleAt('JOOLA');
+            return `Arjun was a ${role.role} at ${role.company} (${role.period}), working on ${role.focus}.\n${role.points
+                .map((point) => `• ${plain(point)}`)
+                .join('\n')}`;
         },
     },
     {
-        keywords: ['enterpriseiq', 'enterprise', 'rag', 'retrieval', 'permission', 'pgvector', 'citation', 'hybrid search'],
-        answer: () => {
-            const project = projectByName('enterpriseiq');
-            return `${project.title} (${project.year}): ${project.description} ${project.architecture!.decisions[0].detail}`;
-        },
+        keywords: ['study buddy', 'study app', 'flashcard', 'quiz', 'lecture', 'pdf', 'langchain'],
+        answer: () => describe(projectBySlug('ai-study-buddy')),
+    },
+    {
+        keywords: ['enterpriseiq', 'enterprise', 'rag', 'retrieval', 'permission', 'pgvector', 'citation', 'hybrid search', 'restricted', 'private', 'leak', 'access control'],
+        answer: () => describe(projectBySlug('enterpriseiq')),
     },
     {
         keywords: ['project', 'projects', 'built', 'build', 'portfolio work', 'work on'],
         answer: () =>
             `Arjun has ${projects.length} featured projects:\n${projects
-                .map((item) => `• ${item.title} (${item.category}, ${item.year}): ${item.tagline ?? item.description}`)
+                .map((item) => `• ${item.title}: ${item.tagline}`)
+                .join('\n')}`,
+    },
+    {
+        keywords: ['demo', 'try it', 'source code', 'github', 'repo'],
+        answer: () =>
+            `The code is public, and both projects have a demo:\n${projects
+                .map((item) => `• ${item.title}: ${item.demo} (code: ${item.repo})`)
                 .join('\n')}`,
     },
     {
         keywords: ['stack', 'tech', 'technolog', 'skill', 'language', 'tools', 'framework', 'know'],
         answer: () =>
-            `Arjun's stack:\n${content.stack.items
-                .map((category) => `• ${category.title}: ${category.items.map((entry) => entry.name).join(', ')}`)
+            `Arjun's stack:\n${skills
+                .map((group) => `• ${group.title}: ${group.items.map((skill) => skill.name).join(', ')}`)
                 .join('\n')}`,
     },
     {
-        keywords: ['experience', 'worked', 'job', 'intern', 'tcs', 'tata', 'teaching', 'assistant', 'career'],
+        keywords: ['experience', 'worked', 'job', 'intern', 'career'],
         answer: () =>
             `Arjun's experience:\n${experience
-                .map((item) => `• ${item.role} at ${item.company} (${item.period})`)
-                .join('\n')}\nAt TCS he shipped 5 Power BI dashboards and cut KPI reporting time by 50%; as a CS 555 TA he supported 40+ students on Scrum and Kanban.`,
+                .map((item) => `• ${item.role} at ${item.company} (${item.period}): ${item.focus}`)
+                .join('\n')}`,
     },
     {
-        keywords: ['education', 'school', 'university', 'degree', 'gpa', 'college', 'stevens', 'cvr', 'study at', 'graduat'],
+        keywords: ['tcs', 'tcs intern', 'at tcs', 'tata', 'power bi', 'dashboard', 'dax'],
+        answer: () => {
+            const role = roleAt('TCS');
+            return `Arjun was an ${role.role} at ${role.company} (${role.period}).\n${role.points
+                .map((point) => `• ${plain(point)}`)
+                .join('\n')}`;
+        },
+    },
+    {
+        keywords: ['teach', 'teaching', 'grader', 'grading', 'course assistant', 'cs 555', 'agile', 'scrum', 'do at stevens', 'work at stevens'],
+        answer: () => {
+            const role = roleAt('Stevens');
+            return `At Stevens, Arjun has been:\n${role.roles!.map((item) => `• ${item.title} (${item.period})`).join('\n')}`;
+        },
+    },
+    {
+        keywords: ['education', 'school', 'university', 'degree', 'gpa', 'college', 'stevens', 'cvr', 'graduat', 'master', 'coursework'],
         answer: () =>
             `Education:\n${education
                 .map((item) => `• ${item.degree} at ${item.school}, ${item.grade} (${item.period})`)
                 .join('\n')}`,
     },
     {
-        keywords: ['certification', 'certificate', 'certified', 'course', 'aws academy', 'google cyber'],
+        keywords: ['certification', 'certificate', 'certified', 'aws academy', 'google cyber'],
         answer: () =>
-            `Certifications:\n${certifications.map((item) => `• ${item.name} (${item.issuer})`).join('\n')}`,
+            `Certificates:\n${certifications.map((item) => `• ${item.name} (${item.issuer})`).join('\n')}`,
     },
     {
         keywords: ['resume', 'cv', 'download'],
         answer: () =>
-            `Arjun's full resume is downloadable from the Certifications section of this site (${content.resume.filename}). It covers his education, experience, projects, skills, and certifications.`,
+            `Arjun's resume is in the Certificates section of this site (${content.resume.filename}). It covers his education, experience, projects, and skills on one page.`,
     },
     {
-        keywords: ['hire', 'hiring', 'available', 'availability', 'contact', 'reach', 'email', 'opportunit', 'looking for', 'open to'],
+        keywords: ['hire', 'hiring', 'available', 'availability', 'opportunit', 'looking for', 'open to'],
         answer: () =>
-            `Arjun isn't actively looking for a new role right now, but he's always happy to talk about AI and engineering. He's based in ${content.contact.location}. You can reach him at ${content.contact.email} or ${content.contact.phone}.`,
+            `Arjun isn't actively looking for a new role right now, but he's always happy to talk about AI and engineering. ${REACH_HIM}`,
+    },
+    {
+        keywords: ['contact', 'reach', 'touch', 'email', 'phone', 'linkedin', 'where is he', 'does he live', 'location'],
+        answer: () => `${REACH_HIM} He's based in ${content.contact.location}.`,
     },
     {
         keywords: ['who', 'about', 'yourself', 'himself', 'background', 'introduce'],
         answer: () =>
-            `Arjun is a Computer Science master's student at Stevens Institute of Technology (GPA 3.91) currently interning at Sport Squad, Inc. (JOOLA) building generative and agentic AI features. He works across AI/ML, full-stack development, and data analytics.`,
+            `Arjun is an AI engineer in ${content.contact.location}. He finished his master's in Computer Science at Stevens in December 2026 (${studies.grade}), interned at JOOLA building AI features for their Shopify store, and builds his own AI products like ${projects[0].title}.`,
     },
     {
-        keywords: ['architecture', 'design', 'pipeline', 'system'],
+        keywords: ['architecture', 'design', 'pipeline', 'how does it work', 'how it works'],
         answer: () =>
-            `Architecture breakdowns for each project are in the Architecture section. In short:\n${projects
-                .filter((item) => item.architecture)
-                .map((item) => `• ${item.title}: ${item.architecture!.flow.join(' → ')}`)
-                .join('\n')}`,
+            `In short:\n${projects
+                .map((item) => `• ${item.title}: ${item.case_study.steps.map((step) => step.title).join(' → ')}`)
+                .join('\n')}\nEach project has its own page here with the full design, results, and limits.`,
     },
 ];
 

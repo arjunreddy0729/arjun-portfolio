@@ -8,7 +8,7 @@ import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage } from "@/providers/language-provider";
 import dynamic from "next/dynamic";
 import type { CoreMode } from "@/components/effects/neural-core";
-import { ChapterLabel } from "@/components/layout/chapter-label";
+import { SectionHeading } from "@/components/layout/section-heading";
 
 // Below the fold, so Three.js loads only after hydration.
 const NeuralCore = dynamic(() => import("@/components/effects/neural-core"), { ssr: false });
@@ -77,33 +77,21 @@ export default function Assistant() {
     };
 
     return (
-        <section className="w-full container-void bg-background text-foreground overflow-hidden relative border-t border-border/50">
+        <section className="w-full container-void bg-background text-foreground overflow-hidden relative border-t border-border">
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[400px] bg-primary/5 blur-[140px] rounded-full pointer-events-none" />
 
             <div className="container mx-auto px-container relative z-10">
 
-                <div className="flex flex-col gap-4 mb-16">
-                    <BlurReveal>
-                        <ChapterLabel chapter="assistant" />
-                    </BlurReveal>
-
-                    <BlurReveal>
-                        <h2 className="title">{content.assistant.title}</h2>
-                    </BlurReveal>
-
-                    <BlurReveal>
-                        <p className="text-lg mt-3 max-w-xl italic font-medium tracking-tight text-foreground/60">
-                            {content.assistant.description}
-                        </p>
-                    </BlurReveal>
-                </div>
+                <SectionHeading chapter="assistant" title={content.assistant.title}>
+                    {content.assistant.description}
+                </SectionHeading>
 
                 <div className="max-w-6xl mx-auto grid items-center gap-8 lg:gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
 
                 <BlurReveal>
-                    <div className="relative h-[260px] sm:h-[320px] lg:h-[520px]">
+                    <div className="relative h-[200px] sm:h-[280px] lg:h-[480px]">
                         <NeuralCore mode={coreMode} />
-                        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 whitespace-nowrap text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
+                        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 whitespace-nowrap text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
                             <span className={cn(
                                 "w-1.5 h-1.5 rounded-full bg-primary transition-opacity duration-500",
                                 coreMode === "idle" ? "opacity-40" : "opacity-100 animate-pulse",
@@ -114,27 +102,27 @@ export default function Assistant() {
                 </BlurReveal>
 
                 <BlurReveal>
-                    <div className="border border-border/50 bg-secondary/5 backdrop-blur-md">
+                    <div className="overflow-hidden rounded-2xl border border-border bg-card/60 backdrop-blur-md">
 
-                        <div className="flex items-center justify-between gap-4 px-6 py-5 border-b border-border/50">
+                        <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6 border-b border-border">
                             <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-full border border-border/50 bg-background flex items-center justify-center shrink-0">
+                                <div className="w-10 h-10 rounded-full border border-border bg-background flex items-center justify-center shrink-0">
                                     <Sparkles className="w-4 h-4 text-foreground/70" />
                                 </div>
                                 <div className="flex flex-col">
-                                    <span className="text-sm font-bold tracking-tight text-foreground uppercase">
+                                    <span className="text-base font-semibold tracking-tight text-foreground">
                                         {content.assistant.panel_title}
                                     </span>
-                                    <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+                                    <span className="text-xs leading-snug text-muted-foreground">
                                         {content.assistant.panel_subtitle}
                                     </span>
                                 </div>
                             </div>
 
-                            <span className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground shrink-0">
+                            <span className="flex items-center gap-2 text-xs text-muted-foreground shrink-0">
                                 <span className="relative flex w-1.5 h-1.5">
-                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-                                    <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-primary" />
+                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
+                                    <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-signal" />
                                 </span>
                                 {isSending ? content.assistant.thinking : content.assistant.status}
                             </span>
@@ -143,7 +131,7 @@ export default function Assistant() {
                         <div
                             ref={scrollRef}
                             data-lenis-prevent="true"
-                            className="h-[380px] overflow-y-auto px-6 py-8 flex flex-col gap-6"
+                            className="h-64 sm:h-80 overflow-y-auto px-5 py-6 sm:px-6 flex flex-col gap-6"
                         >
                             <ChatBubble role="assistant" content={content.assistant.greeting} />
 
@@ -161,7 +149,7 @@ export default function Assistant() {
                             </AnimatePresence>
 
                             {isSending && (
-                                <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
+                                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
                                     {content.assistant.thinking}
                                     <span className="flex gap-1">
                                         {[0, 1, 2].map((dot) => (
@@ -177,7 +165,7 @@ export default function Assistant() {
                             )}
                         </div>
 
-                        <div className="border-t border-border/50 px-6 py-5 flex flex-col gap-4">
+                        <div className="border-t border-border px-5 py-5 sm:px-6 flex flex-col gap-4">
                             <div className="flex flex-wrap gap-2">
                                 {content.assistant.suggestions.map((suggestion: string) => (
                                     <button
@@ -187,7 +175,7 @@ export default function Assistant() {
                                             inputRef.current?.focus();
                                         }}
                                         disabled={isSending}
-                                        className="cursor-pointer text-[11px] tracking-wide text-muted-foreground border border-border/40 rounded-full px-3.5 py-1.5 transition-all duration-300 hover:text-foreground hover:border-border disabled:opacity-40 disabled:cursor-not-allowed"
+                                        className="cursor-pointer min-h-9 text-sm text-left text-muted-foreground border border-border rounded-full px-4 py-1.5 transition-all duration-300 hover:text-foreground hover:border-foreground/40 disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
                                         {suggestion}
                                     </button>
@@ -207,13 +195,13 @@ export default function Assistant() {
                                     onChange={(event) => setInput(event.target.value)}
                                     placeholder={content.assistant.placeholder}
                                     maxLength={600}
-                                    className="flex-1 h-12 bg-background border border-border/50 px-5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors duration-300 focus:border-foreground/40"
+                                    className="min-w-0 flex-1 h-12 rounded-full bg-background border border-border px-5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-200 focus:border-foreground"
                                 />
                                 <button
                                     type="submit"
                                     disabled={isSending || !input.trim()}
                                     aria-label={content.assistant.send}
-                                    className="w-12 h-12 shrink-0 flex items-center justify-center bg-foreground text-background transition-all duration-300 hover:opacity-80 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                    className="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-foreground text-background transition-all duration-300 hover:opacity-80 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                                 >
                                     <ArrowUp className="w-4 h-4" />
                                 </button>
@@ -233,15 +221,15 @@ function ChatBubble({ role, content }: { role: "user" | "assistant"; content: st
 
     return (
         <div className={cn("flex flex-col gap-2", isUser ? "items-end" : "items-start")}>
-            <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-muted-foreground/50">
+            <span className="text-xs text-muted-foreground">
                 {isUser ? "You" : "Assistant"}
             </span>
             <div
                 className={cn(
-                    "max-w-[85%] px-5 py-4 text-sm leading-relaxed whitespace-pre-line border",
+                    "max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line border",
                     isUser
                         ? "bg-foreground text-background border-foreground"
-                        : "bg-background text-foreground/85 border-border/50",
+                        : "bg-background text-foreground/85 border-border",
                 )}
             >
                 {content}

@@ -34,7 +34,7 @@ export default function StatusTicker() {
                     >
                         {items.map((item, index) => (
                             <div key={`${track}-${index}`} className="flex items-center gap-10">
-                                <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground md:text-xs">
+                                <span className="whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                                     {item}
                                 </span>
                                 <Pulse />

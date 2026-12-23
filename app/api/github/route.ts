@@ -7,9 +7,8 @@ export const runtime = 'nodejs';
 const REVALIDATE_SECONDS = 3600;
 
 export type RepoStats = {
-    language: string | null;
     lastCommit: string | null;
-    commits: number | null;
+    commits: number;
 };
 
 const REPO_PATTERN = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/;
@@ -35,24 +34,15 @@ function countFromLink(link: string | null): number | null {
 }
 
 async function statsFor(owner: string, name: string): Promise<RepoStats | null> {
-    const [repoRes, commitsRes] = await Promise.all([
-        github(`/repos/${owner}/${name}`),
-        github(`/repos/${owner}/${name}/commits?per_page=1`),
-    ]);
-    if (!repoRes.ok) return null;
+    const response = await github(`/repos/${owner}/${name}/commits?per_page=1`);
+    if (!response.ok) return null;
 
-    const repo = await repoRes.json();
-    let lastCommit: string | null = repo.pushed_at ?? null;
-    let commits: number | null = null;
-
-    if (commitsRes.ok) {
-        const latest = await commitsRes.json();
-        lastCommit = latest?.[0]?.commit?.committer?.date ?? lastCommit;
-        // No Link header means everything fit on one page: a single commit.
-        commits = countFromLink(commitsRes.headers.get('link')) ?? (Array.isArray(latest) ? latest.length : null);
-    }
-
-    return { language: repo.language ?? null, lastCommit, commits };
+    const latest = await response.json();
+    return {
+        // No Link header means everything fit on one page.
+        commits: countFromLink(response.headers.get('link')) ?? latest.length,
+        lastCommit: latest[0]?.commit.committer.date ?? null,
+    };
 }
 
 /**

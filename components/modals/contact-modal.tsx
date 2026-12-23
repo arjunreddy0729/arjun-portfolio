@@ -25,7 +25,7 @@ export function ContactModal({ open, onOpenChange }: ContactModalProps) {
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent
                 showCloseButton={true}
-                className="sm:max-w-[560px] p-0 gap-0 overflow-hidden border-border/50 bg-background/95 backdrop-blur-xl"
+                className="rounded-2xl sm:max-w-[560px] p-0 gap-0 overflow-hidden border-border bg-background/95 backdrop-blur-xl"
             >
                 <div className="relative px-8 pt-8 pb-6">
                     <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />

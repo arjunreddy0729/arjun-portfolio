@@ -1,47 +1,55 @@
 {
     "chapters": {
+        "projects": "Selected work",
+        "experience": "Where I've worked",
         "about": "Who I am",
         "stack": "What I work with",
-        "projects": "Selected work",
-        "architecture": "Under the hood",
-        "experience": "Where I've worked",
         "roadmap": "How I got here",
-        "certifications": "Courses & certificates",
+        "certifications": "Certificates & resume",
         "assistant": "Ask me anything",
         "contact": "Say hello"
     },
     "nav": {
         "home": "Home",
+        "projects": "Projects",
+        "experience": "Experience",
         "about": "About",
         "stack": "Stack",
-        "projects": "Projects",
-        "architecture": "Architecture",
-        "experience": "Experience",
         "roadmap": "Roadmap",
-        "certifications": "Certifications",
+        "certifications": "Certificates",
         "assistant": "Ask AI",
         "contact": "Contact"
     },
     "hero": {
-        "cta_primary": "Connect",
-        "cta_secondary": "Explore Works",
         "scroll": "Scroll Down"
     },
     "about": {
         "title": "About",
-        "cta": "Read Full Version",
         "education_title": "Education"
     },
     "stack": {
-        "title": "STACK"
+        "title": "STACK",
+        "sources_title": "Used in",
+        "show_all": "Show all"
     },
     "projects": {
         "title": "PROJECTS",
-        "scroll_text": "SCROLL TO EXPLORE",
-        "end_text": "END"
+        "read_more": "How it works",
+        "live_demo": "Try the demo",
+        "source_code": "Code",
+        "commits": "commits on GitHub",
+        "ask_as": "Ask as"
     },
-    "architecture": {
-        "title": "Architecture"
+    "case_study": {
+        "back": "All projects",
+        "problem": "The problem",
+        "steps": "How it works",
+        "key_step": "The important part",
+        "decisions": "Decisions I'd defend",
+        "results": "What I measured",
+        "results_link": "See the raw results",
+        "limits": "What it doesn't do yet",
+        "next": "Next project"
     },
     "experience": {
         "title": "Experience"
@@ -50,12 +58,13 @@
         "title": "Roadmap"
     },
     "certifications": {
-        "title": "Certifications"
+        "title": "Certificates",
+        "verify": "Verify"
     },
     "resume": {
         "title": "Resume",
         "cta": "Download Resume",
-        "meta": "PDF • Updated 2026"
+        "meta": "PDF • Updated December 2026"
     },
     "assistant": {
         "title": "Ask My AI",
@@ -67,19 +76,8 @@
         "send_email": "Send an Email",
         "direct_line": "Direct Line",
         "based_in": "Based In",
-        "all_rights_reserved": "ALL RIGHTS RESERVED.",
+        "all_rights_reserved": "All rights reserved.",
         "modal_title": "Let's Connect",
         "modal_description": "Send me a message and I'll get back to you as soon as possible."
-    },
-    "others": {
-        "about_project": "About the Project",
-        "technologies": "Technologies",
-        "highlights": "What It Does",
-        "impact": "Impact",
-        "live_demo": "Live Demo",
-        "source_code": "Source Code",
-        "project_details": "Details about",
-        "select_language": "Select Language",
-        "change_the_site_language": "Change the site language."
     }
 }

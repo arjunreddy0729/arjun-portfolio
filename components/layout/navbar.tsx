@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeSwitcher from "@/components/widgets/theme-switcher";
@@ -9,18 +10,23 @@ import { useLanguage } from "@/providers/language-provider";
 import { useLenis } from "@/providers/smooth-scroll-provider";
 
 export default function Navbar() {
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
+  const pathname = usePathname();
   const lenis = useLenis();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [active, setActive] = useState<string>("");
+  const [sectionInView, setSectionInView] = useState<string>("");
+
+  const isHome = pathname === `/${language}`;
+  const active = isHome ? sectionInView : pathname.includes("/work/") ? "projects" : "";
+  /** In-page on the home page; an ordinary link back to it from anywhere else. */
+  const linkTo = (hash: string) => (isHome ? hash : `/${language}${hash === "#home" ? "" : hash}`);
 
   const navLinks = useMemo(() => [
     { name: content.nav.home, href: "#home" },
+    { name: content.nav.projects, href: "#projects" },
+    { name: content.nav.experience, href: "#experience" },
     { name: content.nav.about, href: "#about" },
     { name: content.nav.stack, href: "#stack" },
-    { name: content.nav.projects, href: "#projects" },
-    { name: content.nav.architecture, href: "#architecture" },
-    { name: content.nav.experience, href: "#experience" },
     { name: content.nav.roadmap, href: "#roadmap" },
     { name: content.nav.certifications, href: "#certifications" },
     { name: content.nav.assistant, href: "#assistant" },
@@ -42,7 +48,7 @@ export default function Navbar() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
-        setActive(ids.find((id) => visible.get(id)) ?? "");
+        setSectionInView(ids.find((id) => visible.get(id)) ?? "");
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -51,7 +57,7 @@ export default function Navbar() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [navLinks]);
+  }, [navLinks, pathname]);
 
   // Lock scrolling only while the menu is open. Unlocking on every render
   // used to undo other locks, like the one the intro holds while it plays.
@@ -60,8 +66,13 @@ export default function Navbar() {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
     lenis?.stop();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
 
     return () => {
+      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
       lenis?.start();
@@ -69,13 +80,13 @@ export default function Navbar() {
   }, [isMobileMenuOpen, lenis]);
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setIsMobileMenuOpen(false);
+    if (!isHome) return;
     e.preventDefault();
     const targetId = href.replace("#", "");
     const elem = document.getElementById(targetId);
 
     if (elem || targetId === "home") {
-      setIsMobileMenuOpen(false);
-
       setTimeout(() => {
         if (lenis) {
           lenis.scrollTo(targetId === "home" ? 0 : elem!, {
@@ -99,13 +110,13 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-[100] flex justify-center px-4 pt-4 sm:pt-5 pointer-events-none">
       <nav
         aria-label="Main"
-        className="pointer-events-auto flex items-center gap-1 rounded-full border border-border/60 bg-background/70 backdrop-blur-xl p-1.5 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.45)]"
+        className="relative z-[110] pointer-events-auto flex items-center gap-1 rounded-full border border-border bg-background/80 backdrop-blur-xl p-1.5 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.45)]"
       >
         <Link
-          href="#home"
+          href={linkTo("#home")}
           onClick={(e) => scrollToSection(e, "#home")}
-          aria-label="Back to top"
-          className="relative z-[110] flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background text-[11px] font-black tracking-tight transition-transform duration-300 hover:scale-105"
+          aria-label={isHome ? "Back to top" : content.nav.home}
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background text-xs font-black tracking-tight transition-transform duration-300 hover:scale-105"
         >
           AR
         </Link>
@@ -123,10 +134,10 @@ export default function Navbar() {
                   />
                 )}
                 <Link
-                  href={link.href}
+                  href={linkTo(link.href)}
                   onClick={(e) => scrollToSection(e, link.href)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative block px-4 py-2 text-[13px] font-medium transition-colors ${isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                  className={`relative block px-4 py-2 text-sm font-medium transition-colors ${isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   {link.name}
                 </Link>
@@ -136,9 +147,9 @@ export default function Navbar() {
         </ul>
 
         <Link
-          href="#contact"
+          href={linkTo("#contact")}
           onClick={(e) => scrollToSection(e, "#contact")}
-          className="hidden md:block rounded-full bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-85"
+          className="hidden md:block rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-85"
         >
           {content.nav.contact}
         </Link>
@@ -149,12 +160,11 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden relative z-[110] flex h-9 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-foreground focus:outline-none"
-          aria-label="Toggle Menu"
+          className="md:hidden flex h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-medium text-foreground"
           aria-expanded={isMobileMenuOpen}
         >
-          {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          Menu
+          {isMobileMenuOpen ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />}
+          {isMobileMenuOpen ? "Close" : "Menu"}
         </button>
       </nav>
 
@@ -184,7 +194,7 @@ export default function Navbar() {
                     }}
                   >
                     <Link
-                      href={link.href}
+                      href={linkTo(link.href)}
                       onClick={(e) => scrollToSection(e, link.href)}
                       className="group flex items-baseline"
                     >

@@ -4,11 +4,10 @@ import { useLanguage } from "@/providers/language-provider";
 
 /** Section keys, in page order. The position sets the chapter number. */
 const CHAPTERS = [
+    "projects",
+    "experience",
     "about",
     "stack",
-    "projects",
-    "architecture",
-    "experience",
     "roadmap",
     "certifications",
     "assistant",
@@ -17,16 +16,16 @@ const CHAPTERS = [
 
 export type Chapter = (typeof CHAPTERS)[number];
 
-/** "03 ──── SELECTED WORK" above each section heading. */
+/** "01 ──── SELECTED WORK" above each section heading. */
 export function ChapterLabel({ chapter }: { chapter: Chapter }) {
     const { content } = useLanguage();
     const number = String(CHAPTERS.indexOf(chapter) + 1).padStart(2, "0");
     const name: string = content?.chapters?.[chapter] ?? chapter;
 
     return (
-        <span className="flex items-center gap-3 text-[11px] md:text-xs font-mono uppercase tracking-[0.3em] text-muted-foreground">
+        <span className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.25em] text-muted-foreground">
             <span className="text-foreground">{number}</span>
-            <span className="h-px w-10 md:w-14 bg-border" />
+            <span className="h-px w-10 md:w-14 bg-foreground/25" />
             <span>{name}</span>
         </span>
     );

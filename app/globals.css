@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Phones held sideways, and very short windows. */
+@custom-variant short (@media (max-height: 575px));
 
 :root {
   --container-spacing: 1rem;
@@ -42,6 +44,9 @@
   --spacing-container: var(--container-spacing);
   --animate-scroll: scroll 60s linear infinite;
   --animate-scroll-fast: scroll 35s linear infinite;
+  /* The only two colours on the site, and they always mean the same thing. */
+  --color-signal: var(--signal);
+  --color-blocked: var(--blocked);
 }
 
 @keyframes scroll {
@@ -95,6 +100,17 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Live, current, allowed. / Restricted, withheld. Always paired with an icon or words. */
+:root {
+  --signal: oklch(0.52 0.13 155);
+  --blocked: oklch(0.54 0.12 65);
+}
+
+.dark {
+  --signal: oklch(0.83 0.15 155);
+  --blocked: oklch(0.82 0.13 78);
 }
 
 /* shadcn-ui only */
@@ -211,24 +227,27 @@
   }
 }
 
+/* Editorial serif; --font-playfair is set on <body> by next/font. */
+@utility font-editorial {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
 @layer components {
 
   .title {
     @apply text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tighter text-foreground uppercase leading-none;
   }
 
-  .title-counter {
-    @apply text-sm md:text-base font-bold tracking-[0.2em] text-muted-foreground uppercase;
+  .eyebrow {
+    @apply text-xs font-mono font-medium uppercase tracking-[0.2em] text-muted-foreground;
   }
 
   .container-void {
-    @apply py-16 md:py-24 lg:py-32 xl:py-40 2xl:py-36;
+    @apply py-20 lg:py-24;
   }
 
   .highlight-text-primary {
-    @apply text-foreground/80 italic font-light;
-    /* Editorial serif accent; --font-playfair is set on <body> by next/font. */
-    font-family: var(--font-playfair), ui-serif, Georgia, serif;
+    @apply font-editorial text-foreground italic font-normal;
   }
 
   .highlight-text-secondary {
@@ -244,4 +263,61 @@
 /* Returning visitors skip the token intro; set before first paint in layout.tsx. */
 .intro-seen .token-intro {
   display: none !important;
+}
+
+/*
+ * The intro's playback. Each piece starts from its hidden state and ends as
+ * ordinary markup, so stopping the animation (.is-finished) shows the answer.
+ */
+.intro-prompt {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: intro-type backwards;
+}
+
+.intro-cursor {
+  animation: intro-hide 1ms forwards;
+}
+
+.intro-token {
+  animation: intro-appear 180ms ease-out backwards;
+}
+
+.is-finished :is(.intro-prompt, .intro-token) {
+  animation: none;
+}
+
+.is-finished .intro-cursor {
+  visibility: hidden;
+}
+
+@keyframes intro-type {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes intro-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-appear {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-intro {
+    display: none !important;
+  }
+
+  .animate-scroll,
+  .animate-scroll-fast,
+  .animate-ping {
+    animation: none !important;
+  }
 }

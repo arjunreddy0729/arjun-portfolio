@@ -1,109 +1,96 @@
 "use client";
 
-import Image from "next/image";
-import { useLanguage } from "@/providers/language-provider";
+import { useState } from "react";
 import { BlurReveal } from "@/components/effects/blur-reveal";
-import { ChapterLabel } from "@/components/layout/chapter-label";
-import {
-    HoverCard,
-    HoverCardContent,
-    HoverCardTrigger,
-} from "@/components/ui/hover-card";
+import { SectionHeading } from "@/components/layout/section-heading";
+import { Cite } from "@/components/widgets/cite";
+import { cn } from "@/lib/utils";
+import { useLanguage } from "@/providers/language-provider";
+import type { SkillGroup, SkillSource } from "@/types/project";
 
-type StackItem = {
-    name: string;
-    icon: string;
-};
-
-type StackCategory = {
-    title: string;
-    items: StackItem[];
-};
-
+/**
+ * Skills with footnotes. Each number points at the project or job where the
+ * skill was used, and picking a source lights up everything used there.
+ */
 export default function Stack() {
     const { content } = useLanguage();
+    const { intro, items, sources, sources_title, show_all, also, also_title } = content.stack;
+    const [source, setSource] = useState<number | null>(null);
 
     return (
-        <section className="w-full bg-background text-foreground overflow-hidden relative py-16 md:py-24 lg:py-32 xl:py-40 2xl:py-36">
+        <section className="relative w-full overflow-hidden border-t border-border container-void bg-background text-foreground">
+            <div className="container mx-auto px-container">
+                <SectionHeading chapter="stack" title={content.stack.title}>
+                    {intro}
+                </SectionHeading>
 
-            <div className="h-full flex flex-col px-container container mx-auto">
-                <div className="flex flex-col gap-4 mb-16">
-                    <BlurReveal>
-                        <ChapterLabel chapter="stack" />
-                    </BlurReveal>
+                <BlurReveal className="mb-12 flex flex-wrap items-center gap-2">
+                    <span className="mr-2 text-sm text-muted-foreground">{sources_title}</span>
+                    {sources.map((item: SkillSource) => (
+                        <button
+                            key={item.id}
+                            type="button"
+                            aria-pressed={source === item.id}
+                            onClick={() => setSource(source === item.id ? null : item.id)}
+                            className={cn(
+                                "flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
+                                source === item.id
+                                    ? "border-foreground bg-foreground text-background"
+                                    : "border-border text-foreground/85 hover:border-foreground/40",
+                            )}
+                        >
+                            <Cite n={item.id} className={source === item.id ? "bg-background text-foreground" : undefined} />
+                            {item.label}
+                        </button>
+                    ))}
+                    <button
+                        type="button"
+                        onClick={() => setSource(null)}
+                        className={cn(
+                            "h-11 cursor-pointer px-3 text-sm text-muted-foreground underline-offset-4 transition-opacity hover:underline",
+                            source === null && "pointer-events-none opacity-0",
+                        )}
+                        tabIndex={source === null ? -1 : 0}
+                        aria-hidden={source === null}
+                    >
+                        {show_all}
+                    </button>
+                </BlurReveal>
 
-                    <BlurReveal>
-                        <h2 className="title">{content.stack.title}</h2>
-                    </BlurReveal>
-                </div>
-
-                <div className="flex flex-col gap-container mb-6">
-                    {content.stack.items.map((category: StackCategory, catIndex: number) => (
-                        <BlurReveal key={category.title}>
-                            <div>
-                                <div className="flex items-center gap-3 mb-6">
-                                    <span className="text-[10px] font-mono tracking-widest text-muted-foreground/40">
-                                        0{catIndex + 1}
-                                    </span>
-                                    <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground">
-                                        {category.title}
-                                    </h3>
-                                </div>
-
-                                <div className="flex items-center gap-6 flex-wrap mb-6">
-                                    {category.items.map((item: StackItem) => (
-                                        <HoverCard key={item.name} openDelay={50} closeDelay={50}>
-                                            <HoverCardTrigger asChild>
-                                                <div className="group flex items-center gap-3 py-2.5 px-1 shrink-0 cursor-default">
-                                                    <div className="transition-all duration-500 ease-out opacity-50 grayscale group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110">
-                                                        <Image
-                                                            src={item.icon}
-                                                            alt={item.name}
-                                                            width={20}
-                                                            height={20}
-                                                            unoptimized
-                                                        />
-                                                    </div>
-                                                    <span className="text-sm tracking-wide text-muted-foreground transition-colors duration-500 ease-out group-hover:text-foreground">
-                                                        {item.name}
-                                                    </span>
-                                                </div>
-                                            </HoverCardTrigger>
-                                            <HoverCardContent
-                                                side="top"
-                                                align="center"
-                                                className="w-auto p-4 flex flex-col items-center justify-center gap-4 bg-background/95 backdrop-blur-xl border border-border/50 shadow-2xl rounded-2xl overflow-hidden"
-                                            >
-                                                <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
-                                                <div className="absolute inset-0 bg-linear-to-tr from-foreground/5 to-transparent pointer-events-none" />
-
-                                                <div className="relative p-3 rounded-xl bg-secondary/50 ring-1 ring-border/50 shadow-inner group-hover:scale-110 transition-transform duration-500">
-                                                    <Image
-                                                        src={item.icon}
-                                                        alt={item.name}
-                                                        width={36}
-                                                        height={36}
-                                                        unoptimized
-                                                        className="drop-shadow-lg"
-                                                    />
-                                                </div>
-                                                <div className="flex flex-col items-center justify-center gap-1 z-10">
-                                                    <span className="text-sm font-bold tracking-[0.15em] uppercase text-foreground">
-                                                        {item.name}
-                                                    </span>
-                                                    <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">
-                                                        {category.title}
-                                                    </span>
-                                                </div>
-                                            </HoverCardContent>
-                                        </HoverCard>
-                                    ))}
-                                </div>
-                            </div>
+                <div className="grid gap-x-16 gap-y-12 md:grid-cols-2">
+                    {items.map((group: SkillGroup) => (
+                        <BlurReveal key={group.title} className="flex flex-col gap-5">
+                            <h3 className="eyebrow">{group.title}</h3>
+                            <ul className="flex flex-wrap gap-x-7 gap-y-3">
+                                {group.items.map((skill) => {
+                                    const muted = source !== null && !skill.used_in.includes(source);
+                                    return (
+                                        <li
+                                            key={skill.name}
+                                            className={cn(
+                                                "flex items-start gap-1.5 text-xl font-medium tracking-tight transition-opacity duration-300 xl:text-2xl",
+                                                muted && "opacity-25",
+                                            )}
+                                        >
+                                            {skill.name}
+                                            <span className="flex gap-0.5 pt-0.5">
+                                                {skill.used_in.map((id) => (
+                                                    <Cite key={id} n={id} active={id === source} />
+                                                ))}
+                                            </span>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
                         </BlurReveal>
                     ))}
                 </div>
 
+                <BlurReveal className="mt-14 border-t border-border pt-6">
+                    <p className="max-w-3xl leading-relaxed text-muted-foreground">
+                        <span className="font-medium text-foreground">{also_title}:</span> {also.join(", ")}.
+                    </p>
+                </BlurReveal>
             </div>
         </section>
     );

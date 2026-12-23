@@ -4,7 +4,7 @@
 
 # Kadari Arjun Reddy Portfolio
 
-A modern, interactive portfolio website showcasing my projects, experience, and technical skills, built with a focus on performance, smooth animations, and responsive design.
+My portfolio site: the AI products I've built, how they work, and what I measured.
 
 <p>
 
@@ -18,7 +18,7 @@ A modern, interactive portfolio website showcasing my projects, experience, and 
 
 <p>
 <a href="https://arjun-portfolio-tawny.vercel.app/">🌐 Live Website</a> •
-<a href="https://www.linkedin.com/in/arjun-reddy-95ba4934a/">LinkedIn</a> •
+<a href="https://www.linkedin.com/in/arjunreddykadari">LinkedIn</a> •
 <a href="mailto:arjunreddykadari89@gmail.com">Email</a>
 </p>
 
@@ -28,42 +28,37 @@ A modern, interactive portfolio website showcasing my projects, experience, and 
 
 # About
 
-This repository contains the source code for my personal portfolio website.
-
-The portfolio highlights my background, professional experience, technical projects, and software engineering work in AI, machine learning, and full-stack development.
-
-Designed with a clean, modern interface inspired by award-winning web experiences, it emphasizes usability, responsiveness, and smooth user interactions.
+I build AI apps that show their sources, so the site works the same way. Numbers link to where they
+came from, every skill is tagged with the project it was used in, and each project has a page that
+covers the problem, the design, the results, and what it doesn't do yet.
 
 ---
 
 # Features
 
-- Modern and responsive user interface
-- Interactive animations powered by Framer Motion
-- Smooth scrolling experience using Lenis
-- Dark and light theme support
-- Project showcase with impact metrics, highlights, and pipeline breakdowns
-- System architecture section detailing each project layer by layer
-- Professional experience timeline and education/career roadmap
-- Certifications and downloadable resume
-- AI assistant that answers questions about my work
-- Technical skills overview
-- Contact section with social links
-- Optimized for desktop, tablet, and mobile devices
+- An intro that answers "who is arjun reddy?" token by token, with citations. It plays once, and it
+  runs in CSS, so nobody waits for JavaScript
+- A page for each project at `/en/work/<project>`, with design decisions, results, and limits
+- The same question asked by two people in EnterpriseIQ, using results recorded from the live demo
+- A skills list you can filter by the project or job where each one was used
+- An AI assistant that answers questions about my work
+- Three.js hyperspace hero, light and dark themes, and reduced-motion support
+- Link previews, sitemap, and structured data for search engines
+
+All of the text lives in `contents/en.json` and `dictionaries/en.json`.
 
 ---
 
 # AI Assistant
 
-The portfolio includes a chat assistant at `/api/chat` that answers visitor questions about my
-projects, stack, experience, and availability.
+The chat assistant at `/api/chat` answers visitor questions about my projects, stack, and experience.
 
 It runs in two modes:
 
-- **With `ANTHROPIC_API_KEY` set** — questions go to Claude, grounded in a knowledge base built
-  from `contents/en.json` so answers stay factual.
-- **Without a key** — a keyword-matched local responder in `lib/portfolio-knowledge.ts` answers
-  from the same content. No setup, no cost, no dead input box.
+- **With `ANTHROPIC_API_KEY` set**, questions go to Claude, grounded in a knowledge base built from
+  `contents/en.json` so answers stay factual.
+- **Without a key**, a keyword-matched responder in `lib/portfolio-knowledge.ts` answers from the
+  same content. No setup, no cost, no dead input box.
 
 To enable the Claude-backed mode, add `ANTHROPIC_API_KEY` to your Vercel project environment
 variables (or a local `.env.local`) and redeploy. See `.env.example`.
@@ -82,11 +77,12 @@ variables (or a local `.env.local`) and redeploy. See `.env.example`.
 ### Animation
 
 - Framer Motion
+- Three.js
 - Lenis
 
 ### Deployment
 
-- Vercel
+- Vercel. Set `NEXT_PUBLIC_SITE_URL` when the domain changes, so link previews and the sitemap follow.
 
 ---
 

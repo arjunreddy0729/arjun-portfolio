@@ -1,73 +1,78 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { User } from "lucide-react";
+import Image from "next/image";
 
-export function HangingProfile() {
+const GRAVITY = 1.2;
+const ROPE_LENGTH = 180;
+const DAMPING = 0.995;
+
+/** An ID badge on a string. It swings, and it can be dragged. */
+export function HangingProfile({ photo, name, caption }: { photo: string; name: string; caption: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const ropeRef = useRef<SVGLineElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const gravity = 1.2;
-  const ropeLength = 180;
-  const damping = 0.995;
-
   const state = useRef({
-    angle: 0,
+    angle: 0.12,
     velocity: 0,
     isDragging: false,
     dragX: 0,
     dragY: 0,
-    currentLength: ropeLength
+    currentLength: ROPE_LENGTH
   });
 
   useEffect(() => {
-    let animationFrameId: number;
+    const container = containerRef.current;
+    if (!container) return;
+    let frame = 0;
 
     const updatePhysics = () => {
-      if (!state.current.isDragging) {
-
-        state.current.currentLength += (ropeLength - state.current.currentLength) * 0.1;
-
-        const acceleration = (-gravity / state.current.currentLength) * Math.sin(state.current.angle);
-
-        state.current.velocity += acceleration;
-        state.current.velocity *= damping;
-        state.current.angle += state.current.velocity;
+      const s = state.current;
+      if (!s.isDragging) {
+        s.currentLength += (ROPE_LENGTH - s.currentLength) * 0.1;
+        s.velocity += (-GRAVITY / s.currentLength) * Math.sin(s.angle);
+        s.velocity *= DAMPING;
+        s.angle += s.velocity;
       } else {
-        const dx = state.current.dragX;
-
-        const dy = Math.max(state.current.dragY, 10);
-
+        const dx = s.dragX;
+        const dy = Math.max(s.dragY, 10);
         const targetAngle = Math.atan2(dx, dy);
         let targetLength = Math.sqrt(dx * dx + dy * dy);
 
-        if (targetLength > ropeLength) {
-          targetLength = ropeLength + (targetLength - ropeLength) * 0.2;
-        } else if (targetLength < ropeLength * 0.3) {
-          targetLength = ropeLength * 0.3;
+        if (targetLength > ROPE_LENGTH) {
+          targetLength = ROPE_LENGTH + (targetLength - ROPE_LENGTH) * 0.2;
+        } else if (targetLength < ROPE_LENGTH * 0.3) {
+          targetLength = ROPE_LENGTH * 0.3;
         }
 
-        state.current.angle += (targetAngle - state.current.angle) * 0.4;
-        state.current.currentLength += (targetLength - state.current.currentLength) * 0.4;
-        state.current.velocity = 0;
+        s.angle += (targetAngle - s.angle) * 0.4;
+        s.currentLength += (targetLength - s.currentLength) * 0.4;
+        s.velocity = 0;
       }
 
       if (boxRef.current && ropeRef.current) {
-        const x = state.current.currentLength * Math.sin(state.current.angle);
-        const y = state.current.currentLength * Math.cos(state.current.angle);
-
+        const x = s.currentLength * Math.sin(s.angle);
+        const y = s.currentLength * Math.cos(s.angle);
         ropeRef.current.setAttribute("x2", (150 + x).toString());
         ropeRef.current.setAttribute("y2", y.toString());
-
-        boxRef.current.style.transform = `translate(${x}px, ${y}px) rotate(${-state.current.angle}rad)`;
+        boxRef.current.style.transform = `translate(${x}px, ${y}px) rotate(${-s.angle}rad)`;
       }
 
-      animationFrameId = requestAnimationFrame(updatePhysics);
+      frame = requestAnimationFrame(updatePhysics);
     };
 
-    animationFrameId = requestAnimationFrame(updatePhysics);
-    return () => cancelAnimationFrame(animationFrameId);
+    // Only swings while it is on screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(updatePhysics);
+    });
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -79,11 +84,8 @@ export function HangingProfile() {
     const updateMousePos = (ev: PointerEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const originX = rect.width / 2;
-      const originY = 0;
-
-      state.current.dragX = ev.clientX - rect.left - originX;
-      state.current.dragY = ev.clientY - rect.top - originY;
+      state.current.dragX = ev.clientX - rect.left - rect.width / 2;
+      state.current.dragY = ev.clientY - rect.top;
     };
 
     const handlePointerUp = () => {
@@ -102,8 +104,8 @@ export function HangingProfile() {
   };
 
   return (
-    <div ref={containerRef} className="relative w-[300px] h-[350px] flex justify-center -mt-4">
-      <svg className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-visible">
+    <div ref={containerRef} className="relative w-[300px] h-[400px] flex justify-center">
+      <svg aria-hidden className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-visible">
         <line
           ref={ropeRef}
           x1="150"
@@ -112,37 +114,39 @@ export function HangingProfile() {
           y2="180"
           stroke="currentColor"
           strokeWidth="3"
-          className="text-foreground/20"
+          className="text-foreground/25"
           strokeLinecap="round"
         />
-        <circle cx="150" cy="0" r="5" fill="currentColor" className="text-foreground/40" />
+        <circle cx="150" cy="0" r="5" fill="currentColor" className="text-foreground/50" />
         <circle cx="150" cy="0" r="2" fill="currentColor" className="text-background" />
       </svg>
 
       <div
         ref={boxRef}
         onPointerDown={handlePointerDown}
-        className="absolute top-0 flex flex-col items-center justify-center p-4 w-[140px] rounded-2xl bg-background/40 backdrop-blur-md border border-foreground/10 cursor-grab shadow-2xl select-none group hover:bg-background/60 transition-colors duration-300"
+        className="absolute top-0 flex w-[172px] cursor-grab select-none flex-col items-center gap-3 rounded-2xl border border-border bg-card p-3 pb-4 shadow-2xl"
         style={{
           left: "50%",
-          marginLeft: "-70px",
+          marginLeft: "-86px",
+          transform: "translate(0px, 180px)",
           transformOrigin: "center top",
           touchAction: "none"
         }}
       >
-        <div className="w-20 h-20 rounded-full overflow-hidden border border-foreground/20 mb-3 bg-foreground/5 flex items-center justify-center pointer-events-none group-hover:border-foreground/40 transition-colors duration-300">
-          <User className="w-10 h-10 text-foreground/40 group-hover:text-foreground/70 transition-colors duration-300" />
+        <span aria-hidden className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-foreground/30 bg-background" />
+        <Image
+          src={photo}
+          alt={`${name}, smiling, with the New York skyline at night behind`}
+          width={320}
+          height={320}
+          sizes="150px"
+          draggable={false}
+          className="pointer-events-none aspect-square w-full rounded-xl object-cover"
+        />
+        <div className="pointer-events-none flex flex-col items-center leading-tight">
+          <span className="font-semibold text-foreground">{name}</span>
+          <span className="text-sm text-muted-foreground">{caption}</span>
         </div>
-        <div className="flex flex-col items-center gap-1 pointer-events-none">
-          <span className="text-xs font-bold tracking-[0.2em] text-foreground/80">
-            ARJUN
-          </span>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            Developer
-          </span>
-        </div>
-
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -mt-1 w-2.5 h-2.5 rounded-full border-2 border-foreground/20 bg-background" />
       </div>
     </div>
   );

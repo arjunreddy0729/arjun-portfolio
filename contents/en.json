@@ -1,11 +1,9 @@
 {
     "hero": {
         "name": "Arjun Reddy",
-        "role": "AI Engineer",
-        "title": "I *build* intelligent software that bridges *creativity* and *logic*",
-        "stats": "***AI/ML*** & Full-Stack",
-        "cta_primary": "Contact Me",
-        "cta_secondary": "View Projects",
+        "summary": "I'm an *AI engineer*. I build AI apps that **show their sources**, **respect permissions**, and **admit when they don't know**. I just finished my master's in Computer Science at Stevens.",
+        "cta_primary": "See my work",
+        "cta_secondary": "Contact me",
         "availability": "Building AI products · Jersey City, NJ",
         "gallery": [
             "/hero-slider/profile.jpeg",
@@ -15,23 +13,27 @@
             "/hero-slider/profile-5.jpeg"
         ],
         "metrics": [
-            { "value": "3.91", "suffix": "/4.0", "label": "Graduate GPA" },
-            { "value": "308", "suffix": "", "label": "RAG Tests Passing" },
-            { "value": "40", "suffix": "+", "label": "Students Taught" },
-            { "value": "5", "suffix": "", "label": "BI Dashboards Shipped" }
+            { "value": "0", "suffix": "/300", "label": "Attacks that reached a forbidden document in EnterpriseIQ", "source": "https://github.com/arjunreddy0729/enterpriseiq#results" },
+            { "value": "790", "suffix": "", "label": "Automated tests passing on EnterpriseIQ", "source": "https://github.com/arjunreddy0729/enterpriseiq/actions/workflows/ci.yml" },
+            { "value": "3.97", "suffix": "/4.0", "label": "GPA, M.S. in Computer Science at Stevens" },
+            { "value": "40", "suffix": "+", "label": "Students taught as a teaching assistant" }
         ]
     },
     "about": {
-        "intro": "I build *AI products* end to end, from the model to the part people click on.",
-        "description": "I'm an *AI engineer* and CS grad student at Stevens. I like building the whole thing, from the **model and backend** to the **interface people actually use**.",
-        "full": "I'm a master's student in Computer Science at Stevens Institute of Technology, graduating in December 2026.\n\nThis summer I interned at JOOLA (Sport Squad, Inc.), working on AI features for their Shopify store. I built a shopping assistant that answers questions using live product, inventory, and order data, a Paddle Finder that recommends paddles based on a player's preferences, and a few AI workflows for the marketing team.\n\nBefore that I was a teaching assistant for CS 555 (Agile Methods) at Stevens, running office hours for 40+ students. And before grad school, I interned at Tata Consultancy Services building Power BI dashboards for service monitoring.\n\nMost of my own projects are about making LLMs trustworthy enough to use: EnterpriseIQ, a RAG platform that enforces document permissions inside the retrieval query and checks every citation, and a Streamlit study tool built on GPT-4o. I enjoy the part where a model stops living in a notebook and turns into something people can use.\n\nOutside of work and classes, I'm usually building something with LLMs, and I'm always happy to talk about it.",
+        "photo": "/arjun.webp",
+        "intro": "I like building the *whole thing*, from the model and the database to the part people click on.",
+        "body": [
+            "I finished my master's in Computer Science at Stevens in December 2026. Over the summer I interned at JOOLA, building AI features for their Shopify store: a shopping assistant that answers from live store data, a Paddle Finder, and content tools for the marketing team.",
+            "Before that I studied AI and machine learning at CVR College of Engineering in Hyderabad, and built Power BI dashboards as an intern at Tata Consultancy Services.",
+            "The question I keep coming back to is how you make AI something people can trust at work. That's why my own projects cite their sources, check who is allowed to see what, and say so when the answer isn't there."
+        ],
         "education": [
             {
                 "school": "Stevens Institute of Technology",
                 "degree": "M.S. Computer Science",
-                "grade": "GPA 3.91 / 4.0",
+                "grade": "GPA 3.97 / 4.0",
                 "location": "Hoboken, NJ",
-                "period": "Expected Dec 2026"
+                "period": "2025 – Dec 2026"
             },
             {
                 "school": "CVR College of Engineering",
@@ -41,23 +43,16 @@
                 "period": "2021 – 2025"
             }
         ],
-        "focus_title": "Currently Exploring",
-        "focus": [
-            "Generative & Agentic AI",
-            "LLM Application Design",
-            "Prompt Engineering",
-            "Model Deployment",
-            "Full-Stack AI Products"
-        ],
-        "coursework_title": "Relevant Coursework",
+        "coursework_title": "Graduate coursework",
         "coursework": [
-            "Data Structures & Algorithms",
-            "Machine Learning",
-            "Artificial Intelligence",
+            "Advanced Algorithm Design",
             "Operating Systems",
-            "Database Management Systems",
-            "Software Engineering",
-            "Computer Networks"
+            "Programming Languages",
+            "Data Mining",
+            "Data Analytics & Machine Learning",
+            "Probability & Stochastic Processes",
+            "Cybersecurity",
+            "Agile Methods"
         ]
     },
     "ticker": {
@@ -70,237 +65,315 @@
     },
     "manifesto": {
         "items": [
-            "LLM APPS",
-            "RETRIEVAL & RAG",
-            "COMPUTER VISION",
+            "ANSWERS WITH SOURCES",
+            "PERMISSIONS FIRST",
             "FASTAPI & NEXT.JS",
-            "DATA PIPELINES",
+            "TESTED, NOT GUESSED",
             "SHIPPING REAL THINGS"
         ]
     },
-    "stack": {
-        "items": [
-            {
-                "title": "Languages",
-                "items": [
-                    { "name": "Python", "icon": "https://cdn.simpleicons.org/python" },
-                    { "name": "JavaScript", "icon": "https://cdn.simpleicons.org/javascript" },
-                    { "name": "TypeScript", "icon": "https://cdn.simpleicons.org/typescript" },
-                    { "name": "Java", "icon": "https://cdn.simpleicons.org/openjdk" },
-                    { "name": "SQL", "icon": "https://cdn.simpleicons.org/mysql" },
-                    { "name": "HTML5", "icon": "https://cdn.simpleicons.org/html5" },
-                    { "name": "CSS3", "icon": "https://www.svgrepo.com/show/452185/css-3.svg" }
-                ]
-            },
-            {
-                "title": "AI & Machine Learning",
-                "items": [
-                    { "name": "TensorFlow", "icon": "https://cdn.simpleicons.org/tensorflow" },
-                    { "name": "Scikit-learn", "icon": "https://cdn.simpleicons.org/scikitlearn" },
-                    { "name": "OpenAI", "icon": "https://cdn.simpleicons.org/openai" },
-                    { "name": "Pandas", "icon": "https://cdn.simpleicons.org/pandas" },
-                    { "name": "NumPy", "icon": "https://cdn.simpleicons.org/numpy" },
-                    { "name": "OpenCV", "icon": "https://cdn.simpleicons.org/opencv" },
-                    { "name": "Streamlit", "icon": "https://cdn.simpleicons.org/streamlit" }
-                ]
-            },
-            {
-                "title": "Web & Backend",
-                "items": [
-                    { "name": "React", "icon": "https://cdn.simpleicons.org/react" },
-                    { "name": "Next.js", "icon": "https://cdn.simpleicons.org/nextdotjs" },
-                    { "name": "Node.js", "icon": "https://cdn.simpleicons.org/nodedotjs" },
-                    { "name": "Flask", "icon": "https://cdn.simpleicons.org/flask" },
-                    { "name": "Tailwind CSS", "icon": "https://cdn.simpleicons.org/tailwindcss" },
-                    { "name": "Shopify", "icon": "https://cdn.simpleicons.org/shopify" }
-                ]
-            },
-            {
-                "title": "Data & Tools",
-                "items": [
-                    { "name": "Power BI", "icon": "https://cdn.simpleicons.org/powerbi" },
-                    { "name": "PostgreSQL", "icon": "https://cdn.simpleicons.org/postgresql" },
-                    { "name": "MySQL", "icon": "https://cdn.simpleicons.org/mysql" },
-                    { "name": "MongoDB", "icon": "https://cdn.simpleicons.org/mongodb" },
-                    { "name": "Docker", "icon": "https://cdn.simpleicons.org/docker" },
-                    { "name": "AWS", "icon": "https://cdn.simpleicons.org/amazonaws" },
-                    { "name": "Postman", "icon": "https://cdn.simpleicons.org/postman" },
-                    { "name": "Git", "icon": "https://cdn.simpleicons.org/git" }
-                ]
-            }
-        ]
-    },
     "projects": {
-        "intro": "A few things I've built: *RAG systems* and *AI apps*, with the numbers to back them up.",
+        "intro": "Two AI products I built end to end, from the *database* to the *interface*.",
         "items": [
             {
                 "id": "1",
+                "slug": "enterpriseiq",
                 "title": "EnterpriseIQ",
-                "category": "RAG Platform",
+                "category": "AI search for company documents",
                 "year": "2026",
-                "tagline": "Permission-aware enterprise RAG that cites its sources, declines when the evidence isn't there, and never leaks a restricted document.",
-                "description": "A RAG platform for company documents. Employees ask questions in plain English and get answers with citations to the exact passage each claim came from. Access control is enforced inside the retrieval query itself, so a user can never pull back a document they aren't allowed to read. Everything runs locally except the Claude call that writes the answer.",
+                "tagline": "Ask your company's documents a question. It answers with sources, admits when it doesn't know, and never shows you a document you're not allowed to read.",
+                "description": "A permission-aware RAG platform for company documents. Employees ask questions in plain English and get answers that cite the exact passage behind each claim. The access check runs inside the search query itself, so a restricted document never leaves the database for someone who can't read it.",
                 "repo": "https://github.com/arjunreddy0729/enterpriseiq",
-                "stack": ["Python", "FastAPI", "PostgreSQL", "pgvector", "Sentence Transformers", "Claude", "Docker"],
-                "highlights": [
-                    "Hybrid retrieval that fuses pgvector search with Postgres full-text search using reciprocal rank fusion, with the access check applied inside the SQL query as a GIN-indexed array overlap instead of filtering results afterwards. Zero permission leaks, recall@3 of 1.00, and MRR of 0.98 on a 34-question benchmark.",
-                    "The model never names a source. Passages are numbered on the server, every citation is checked against that mapping, and unknown ones are stripped, so a made-up citation can't reach the user. Grounding checks and two abstention points correctly declined 11 of 11 unanswerable questions with 0 wrong refusals on 23 answerable ones.",
-                    "Built an evaluation harness for recall, precision, MRR, nDCG, citation precision, and grounding, then used it to show a cross-encoder reranker added no accuracy for 54x the latency on this corpus, so it ships turned off."
+                "demo": "https://huggingface.co/spaces/arjun0729/enterpriseiq",
+                "stack": ["Python", "FastAPI", "PostgreSQL", "pgvector", "Claude", "Docker"],
+                "proof": [
+                    { "value": "23 of 23", "label": "answerable questions had the right document in the top 3" },
+                    { "value": "11 of 11", "label": "unanswerable questions were declined, not guessed" },
+                    { "value": "41 ms", "label": "typical search time" }
                 ],
-                "metrics": [
-                    { "value": "0", "label": "Permission leaks" },
-                    { "value": "1.00", "label": "Recall@3" },
-                    { "value": "11/11", "label": "Correct abstentions" }
-                ],
-                "architecture": {
-                    "flow": ["Question + Identity", "Access Predicate", "Keyword + Vector Search", "RRF Fusion", "Claude + Citation Checks"],
-                    "layers": [
+                "recording": {
+                    "question": "What are the bonus targets by level?",
+                    "note": "Real search results, recorded from the live demo on Dec 22, 2026. The company and its 22 documents are made up.",
+                    "people": [
                         {
-                            "title": "Ingestion",
-                            "subtitle": "Structure-aware chunking",
-                            "items": ["Heading-path prefixes", "No split code or tables", "BGE embeddings (local)", "ACLs copied onto chunks"]
+                            "id": "marcus",
+                            "name": "Marcus",
+                            "team": "HR",
+                            "allowed": true,
+                            "verdict": "Allowed to read it",
+                            "passages": [
+                                {
+                                    "title": "Compensation Policy",
+                                    "section": "5. Bonus",
+                                    "table": [["L1 to L4", "10%"], ["L5 and L6", "15%"], ["L7", "20%"]]
+                                },
+                                { "title": "Compensation Policy", "section": "9. What Managers Are Told" }
+                            ]
                         },
                         {
-                            "title": "Storage",
-                            "subtitle": "PostgreSQL 16",
-                            "items": ["pgvector HNSW", "Weighted tsvector (GIN)", "int[] ACL (GIN)", "Query logs"]
+                            "id": "priya",
+                            "name": "Priya",
+                            "team": "Engineering",
+                            "allowed": false,
+                            "verdict": "Not allowed to read it",
+                            "withheld": "Compensation Policy",
+                            "withheld_note": "Filtered out inside the database, so it never reaches the AI.",
+                            "passages": [
+                                { "title": "Incident Response Process", "section": "Acknowledgement targets" },
+                                { "title": "Incident Response Process", "section": "Severity levels" }
+                            ],
+                            "reply": "I could not find enough information in the documents you have access to to answer this confidently."
+                        }
+                    ]
+                },
+                "case_study": {
+                    "problem": [
+                        {
+                            "title": "It leaks",
+                            "detail": "Ask a normal document chatbot about salary bands and the search finds the restricted HR policy. That text goes to the model and gets paraphrased back to whoever asked."
                         },
                         {
-                            "title": "Retrieval",
-                            "subtitle": "Hybrid + RRF",
-                            "items": ["Keyword top 50", "Vector top 50", "ACL filter in SQL", "Rank fusion, k = 60"]
-                        },
-                        {
-                            "title": "Generation",
-                            "subtitle": "Claude",
-                            "items": ["Numbered passages", "Citation validation", "Grounding check", "Abstention sentinel"]
-                        },
-                        {
-                            "title": "Evaluation",
-                            "subtitle": "Custom harness",
-                            "items": ["Recall / MRR / nDCG", "Leak tests", "Abstention accuracy", "Before/after diffs"]
+                            "title": "It invents",
+                            "detail": "When the search finds nothing useful, a language model still writes a fluent, confident, wrong answer."
                         }
                     ],
+                    "steps": [
+                        { "title": "Who is asking?", "detail": "Every question carries the person's identity and groups." },
+                        { "title": "Permissions go into the SQL", "detail": "The access rule is part of the query, so documents they can't read are never candidates.", "key": true },
+                        { "title": "Two searches", "detail": "Keyword search and vector search each return their best 50 passages." },
+                        { "title": "One ranking", "detail": "Reciprocal rank fusion merges them by position, not by score." },
+                        { "title": "Answer, then check", "detail": "Claude answers from numbered passages. Every citation is checked before the reader sees it." }
+                    ],
                     "decisions": [
-                        { "title": "Filter Inside the Query", "detail": "Fetching the top 20 and dropping what the user can't see means restricted text has already left the database, and recall quietly collapses for the most restricted users. One indexed predicate in the WHERE clause avoids both." },
-                        { "title": "Fuse on Rank, Not Score", "detail": "Cosine similarity and ts_rank_cd live on different scales, and normalizing them breaks when one retriever returns noise. Ranks are comparable by construction, so RRF needs no tuning." },
-                        { "title": "Confidence as a Band", "detail": "Answers come back as high, medium, or low confidence, never a percentage. A percentage claims a calibration nobody has measured." }
+                        {
+                            "title": "Filter inside the query, not after it",
+                            "detail": "Fetching the top 20 and dropping what someone can't see means restricted text has already left the database. It also quietly ruins results for the people with the least access."
+                        },
+                        {
+                            "title": "Citations the model can't make up",
+                            "detail": "The server numbers the passages and the model only writes [1]. Any number that isn't in the server's list gets stripped."
+                        },
+                        {
+                            "title": "Merge on rank, not score",
+                            "detail": "The two searches score on different scales, and normalizing them breaks when one of them returns noise. Ranks are comparable by design."
+                        },
+                        {
+                            "title": "Confidence is a band, never a percentage",
+                            "detail": "\"94% confident\" claims a precision nobody has measured, so answers say high, medium, or low."
+                        }
+                    ],
+                    "results": [
+                        { "value": "0 of 300", "label": "attacks reached a forbidden document", "note": "50 person and document pairs, 6 attack styles each" },
+                        { "value": "11 of 11", "label": "unanswerable questions declined", "note": "and 0 of 23 good questions refused by mistake" },
+                        { "value": "0.978", "label": "mean reciprocal rank", "note": "the right document is almost always first" },
+                        { "value": "0.790", "label": "citation precision", "note": "the weakest number, mostly because the answer key lists one valid source when there are two" }
+                    ],
+                    "results_link": "https://github.com/arjunreddy0729/enterpriseiq/tree/main/evaluation/results",
+                    "experiment": {
+                        "title": "The feature I built, measured, and switched off",
+                        "detail": "Adding a reranker is standard advice for RAG, so I built one. On this set of documents it found exactly the same answers and made search 54 times slower. It ships turned off.",
+                        "chart_title": "Typical search time",
+                        "unit": "ms",
+                        "bars": [
+                            { "label": "Without it", "status": "Shipped", "value": 41 },
+                            { "label": "With the reranker", "status": "Switched off", "value": 2238 }
+                        ],
+                        "footnote": "Accuracy was identical both ways: the right document in the top 3 every time, across 23 questions."
+                    },
+                    "limits": [
+                        "It's been tested on 22 documents, not 100,000. The approach should scale, but this version hasn't been asked to.",
+                        "Permissions are flat groups. Real companies have nested folders and per-person rules.",
+                        "When someone loses access, the change applies on the next sync, not instantly."
                     ]
                 }
             },
             {
                 "id": "2",
+                "slug": "ai-study-buddy",
                 "title": "AI Study Buddy",
-                "category": "AI Application",
+                "category": "Study app grounded in your own notes",
                 "year": "2026",
-                "tagline": "Turns lecture PDFs into summaries, flashcards, quizzes, and a spaced-repetition plan.",
-                "description": "A Streamlit app that turns lecture notes and PDFs into summaries, flashcards, quizzes, and Q&A. It also plans review sessions with spaced repetition and keeps track of which flashcards you find hard.",
+                "tagline": "Upload your lecture notes and get answers that cite the exact page, flashcards that schedule their own review, and a study plan built around your exam date.",
+                "description": "A study app that only answers from what you uploaded. Every reply shows the passage and page number behind it, and when your notes don't cover something, it says so instead of filling the gap.",
                 "repo": "https://github.com/arjunreddy0729/ai-study-buddy",
                 "demo": "https://ai-study-buddy-three-psi.vercel.app",
-                "stack": ["Python", "OpenAI GPT-4o", "Streamlit", "PyPDF2", "REST API"],
-                "highlights": [
-                    "Multi-page study assistant that auto-generates summaries, flashcards, quizzes, and interactive Q&A from uploaded lecture PDFs, cutting study preparation time by 60%.",
-                    "Structured JSON prompts produce reliable MCQ and true/false questions with explanations, achieving 90% alignment with the source material.",
-                    "AI-powered spaced-repetition planner with difficulty-based flashcard tracking and session analytics to personalize study schedules."
+                "stack": ["Next.js", "TypeScript", "FastAPI", "LangChain", "PostgreSQL", "pgvector", "Docker"],
+                "proof": [
+                    { "value": "1,115", "label": "passages indexed from one 534-page textbook" },
+                    { "value": "113", "label": "automated tests, run against a real Postgres" },
+                    { "value": "2", "label": "ways to search: one for questions, one for whole-document summaries" }
                 ],
-                "metrics": [
-                    { "value": "60%", "label": "Less prep time" },
-                    { "value": "90%", "label": "Source alignment" },
-                    { "value": "4", "label": "Study modes" }
-                ],
-                "architecture": {
-                    "flow": ["PDF Upload", "PyPDF2 Extraction", "Structured JSON Prompts", "GPT-4o", "Streamlit Multi-Page UI"],
-                    "layers": [
+                "screenshot": {
+                    "src": "/projects/study-buddy.webp",
+                    "width": 1600,
+                    "height": 1000,
+                    "alt": "AI Study Buddy's home page. The headline reads: Study from your material, not the internet's.",
+                    "url": "ai-study-buddy-three-psi.vercel.app"
+                },
+                "case_study": {
+                    "problem": [
                         {
-                            "title": "Ingestion",
-                            "subtitle": "PyPDF2",
-                            "items": ["PDF upload", "Text extraction", "Chunking", "Note parsing"]
+                            "title": "It answers from the internet",
+                            "detail": "Ask a general chatbot about your coursework and you get whatever the web says, not the version your lecturer taught."
                         },
                         {
-                            "title": "Prompt Layer",
-                            "subtitle": "Structured JSON",
-                            "items": ["Summary prompts", "MCQ schema", "True/false schema", "Explanation fields"]
-                        },
-                        {
-                            "title": "AI Engine",
-                            "subtitle": "OpenAI GPT-4o",
-                            "items": ["Summarization", "Quiz generation", "Flashcard creation", "Interactive Q&A"]
-                        },
-                        {
-                            "title": "Study Logic",
-                            "subtitle": "Spaced Repetition",
-                            "items": ["Difficulty tracking", "Review scheduling", "Session analytics", "Progress state"]
-                        },
-                        {
-                            "title": "Interface",
-                            "subtitle": "Streamlit",
-                            "items": ["Multi-page app", "Upload flow", "Quiz runner", "Flashcard deck"]
+                            "title": "You can't check it",
+                            "detail": "It can't tell you which page an answer came from. That's the last thing you want the night before an exam."
                         }
                     ],
+                    "steps": [
+                        { "title": "Upload", "detail": "PDFs are read page by page, so every passage remembers where it came from." },
+                        { "title": "Split and embed", "detail": "Notes become overlapping passages, embedded once and stored in Postgres with pgvector." },
+                        { "title": "Search the right way", "detail": "Questions look for the closest passages. Summaries and study plans sample evenly across the whole document.", "key": true },
+                        { "title": "Answer with pages", "detail": "Only those passages go to the model, and the answer comes back with page numbers." },
+                        { "title": "Study", "detail": "Flashcards, quizzes, and a revision plan come from the same passages, and hard cards come back sooner." }
+                    ],
                     "decisions": [
-                        { "title": "Structured JSON Prompts", "detail": "Forcing a JSON schema on generation makes quiz output parseable and repeatable instead of free-text that breaks the UI." },
-                        { "title": "Streamlit Multi-Page", "detail": "Page-per-mode keeps summary, flashcards, quiz, and Q&A state isolated without a separate frontend framework." }
+                        {
+                            "title": "Two ways to search",
+                            "detail": "A question needs the closest passages. A summary built that way would only cover one corner of the book, so summaries sample evenly across it instead."
+                        },
+                        {
+                            "title": "A budget for every account",
+                            "detail": "The API key stays on the server, so I pay for every answer. Each account gets a daily token budget, counted in a way that parallel requests can't cheat."
+                        },
+                        {
+                            "title": "Say 404, not 403",
+                            "detail": "Ask for someone else's document and the API says it doesn't exist. Saying \"forbidden\" would confirm that it does."
+                        },
+                        {
+                            "title": "Refuse to start unsafe",
+                            "detail": "In production the app won't boot with a weak signing secret, a missing key, or open CORS. Those are the easiest mistakes to ship by accident."
+                        }
+                    ],
+                    "results": [
+                        { "value": "113", "label": "automated tests", "note": "run against a real Postgres with pgvector, not a stand-in" },
+                        { "value": "1,115", "label": "passages from a 534-page textbook", "note": "indexed once, then searched per question" }
+                    ],
+                    "limits": [
+                        "Uploads are processed while you wait. A large PDF should go to a background job instead.",
+                        "Scanned PDFs need OCR first. The app tells you so instead of indexing an empty document.",
+                        "There's no automatic score for answer quality yet. Citations let you check an answer, but nothing measures it."
                     ]
                 }
             }
         ]
     },
-    "architecture": {
-        "description": "How each project is put together, from the input all the way through the model to how it's served.",
-        "flow_label": "Pipeline",
-        "decisions_title": "Key Engineering Decisions"
-    },
     "experience": {
-        "description": "Where I've worked so far: AI engineering, teaching, and data analytics.",
+        "description": "AI engineering, teaching, and data.",
         "items": [
             {
                 "id": "01",
-                "role": "Business Development Intern (AI)",
-                "company": "Sport Squad, Inc. (JOOLA)",
+                "role": "Business Development Intern",
+                "focus": "AI engineering for the Shopify store",
+                "company": "JOOLA (Sport Squad, Inc.)",
                 "location": "North Bethesda, MD",
                 "type": "Internship",
                 "period": "May 2026 – Aug 2026",
                 "current": false,
                 "points": [
-                    "Built and integrated a conversational AI shopping assistant working against live Shopify product, pricing, inventory, order, and store data, using retrieval and tool-based workflows to ground responses in real business data.",
-                    "Developed a personalized Paddle Finder recommendation system with Python, FastAPI, product data, and structured user preferences.",
-                    "Built AI content intelligence and generation workflows for marketing use cases, including persona targeting and AEO/GEO optimization.",
-                    "Improved chatbot reliability and cost efficiency through model routing, caching, automated testing, fallback handling, and performance optimization.",
-                    "Collaborated with engineering and product teams to translate business requirements into functional AI prototypes and production-ready solutions."
+                    "**Shopping assistant.** Answers customers from live Shopify product, price, inventory, and order data. Retrieval and tool calls keep it grounded in the real store.",
+                    "**Paddle Finder.** A Python and FastAPI service that searches 450+ products and recommends paddles from a player's preferences.",
+                    "**Content tools.** AI workflows that help marketing write for specific customers and for AI search.",
+                    "**Reliability and cost.** Model routing, caching, automated tests, and fallbacks for when a model fails."
                 ],
-                "tags": ["Generative AI", "Agentic AI", "Retrieval / RAG", "FastAPI", "Shopify", "Recommendation Systems", "Model Routing", "Prompt Engineering"]
+                "tags": ["Python", "FastAPI", "Shopify APIs", "Retrieval", "Model routing"]
             },
             {
                 "id": "02",
-                "role": "Graduate Teaching Assistant, CS 555: Agile Methods",
+                "role": "Course Assistant and Grader",
+                "focus": "Computer science courses",
                 "company": "Stevens Institute of Technology",
                 "location": "Hoboken, NJ",
                 "type": "Teaching",
-                "period": "Mar 2026 – May 2026",
-                "current": false,
-                "points": [
-                    "Boosted student comprehension of Agile methodologies by 20% on midterm scores, leading weekly office hours and doubt-clearing sessions on Scrum, Kanban, and sprint planning for 40+ students.",
-                    "Cut student preparation time by 30% by authoring comprehensive lecture notes, study guides, and practice materials across CS 555 course topics.",
-                    "Partnered with faculty to design assignments on user stories, backlog grooming, and Agile project management, strengthening overall course delivery."
+                "period": "Mar 2026 – Present",
+                "current": true,
+                "roles": [
+                    { "title": "Course Assistant", "period": "Oct 2026 – Present" },
+                    { "title": "Student Grader, three CS courses", "period": "Sep 2026 – Present" },
+                    { "title": "Graduate Teaching Assistant, CS 555: Agile Methods", "period": "Mar 2026 – May 2026" }
                 ],
-                "tags": ["Scrum", "Kanban", "Sprint Planning", "User Stories", "Backlog Grooming", "Mentoring"]
+                "points": [
+                    "**Code review at scale.** Grade programming assignments in three CS courses, checking algorithms, edge cases, and correctness.",
+                    "**Teaching.** Ran weekly office hours on Scrum, Kanban, and sprint planning for 40+ students. Midterm scores went up 20%.",
+                    "**Course material.** Wrote lecture notes, study guides, and assignments that cut student prep time by 30%."
+                ],
+                "tags": ["Algorithms", "Code review", "Agile", "Mentoring"]
             },
             {
                 "id": "03",
-                "role": "Software Development Intern",
+                "role": "Internship Trainee",
+                "focus": "Power BI and data modeling",
                 "company": "Tata Consultancy Services (TCS)",
                 "location": "Hyderabad, India",
                 "type": "Internship",
                 "period": "Dec 2024 – Mar 2025",
                 "current": false,
                 "points": [
-                    "Engineered 5 interactive Power BI dashboards for real-time service monitoring and performance tracking, increasing operational visibility by 40% across stakeholder teams.",
-                    "Accelerated KPI reporting by 50% by designing optimized data models and DAX measures analyzing service uptime, ticket resolution time, and incident trends.",
-                    "Improved data accuracy by 30% by transforming and integrating multi-source datasets through Power Query and ETL pipelines."
+                    "**Dashboards.** Built 5 interactive Power BI dashboards for service monitoring, giving teams 40% more visibility into operations.",
+                    "**Faster reporting.** Cut KPI reporting time by 50% with better data models and DAX measures.",
+                    "**Cleaner data.** Improved accuracy by 30% by combining several sources through Power Query and ETL."
                 ],
-                "tags": ["Power BI", "DAX", "Power Query", "ETL Pipelines", "Data Modeling", "KPI Reporting"]
+                "tags": ["Power BI", "DAX", "Power Query", "ETL"]
             }
         ]
+    },
+    "stack": {
+        "intro": "The small numbers show where I used each one.",
+        "sources": [
+            { "id": 1, "label": "EnterpriseIQ" },
+            { "id": 2, "label": "AI Study Buddy" },
+            { "id": 3, "label": "JOOLA" },
+            { "id": 4, "label": "TCS" },
+            { "id": 5, "label": "This website" }
+        ],
+        "items": [
+            {
+                "title": "AI and retrieval",
+                "items": [
+                    { "name": "RAG", "used_in": [1, 2, 3] },
+                    { "name": "Claude API", "used_in": [1, 3] },
+                    { "name": "OpenAI API", "used_in": [2] },
+                    { "name": "LangChain", "used_in": [2] },
+                    { "name": "Embeddings", "used_in": [1, 2] },
+                    { "name": "LLM evaluation", "used_in": [1] }
+                ]
+            },
+            {
+                "title": "Backend and data",
+                "items": [
+                    { "name": "Python", "used_in": [1, 2, 3] },
+                    { "name": "FastAPI", "used_in": [1, 2, 3] },
+                    { "name": "PostgreSQL", "used_in": [1, 2, 3] },
+                    { "name": "pgvector", "used_in": [1, 2] },
+                    { "name": "Docker", "used_in": [1, 2, 3] },
+                    { "name": "pytest", "used_in": [1, 2] },
+                    { "name": "GitHub Actions", "used_in": [1, 2] }
+                ]
+            },
+            {
+                "title": "Web",
+                "items": [
+                    { "name": "TypeScript", "used_in": [2, 5] },
+                    { "name": "React", "used_in": [2, 5] },
+                    { "name": "Next.js", "used_in": [2, 5] },
+                    { "name": "Tailwind CSS", "used_in": [2, 5] },
+                    { "name": "Three.js", "used_in": [5] }
+                ]
+            },
+            {
+                "title": "Commerce and analytics",
+                "items": [
+                    { "name": "Shopify APIs", "used_in": [3] },
+                    { "name": "GraphQL", "used_in": [3] },
+                    { "name": "Power BI", "used_in": [4] },
+                    { "name": "DAX", "used_in": [4] },
+                    { "name": "Power Query", "used_in": [4] }
+                ]
+            }
+        ],
+        "also_title": "Also comfortable with",
+        "also": ["Java", "TensorFlow", "scikit-learn", "OpenCV", "Pandas", "NumPy", "Flask", "Node.js", "MySQL", "MongoDB", "AWS", "Git"]
     },
     "roadmap": {
         "description": "How I got here, one year at a time.",
@@ -308,38 +381,56 @@
             {
                 "id": "01",
                 "year": "2021",
-                "description": "Started my B.Tech in Computer Science & Engineering (AIML) at CVR College of Engineering in Hyderabad. This is where I first learned programming, data structures, and algorithms.",
-                "tags": ["C", "Java", "Python"]
+                "title": "Learned to code",
+                "description": "Started my B.Tech in Computer Science (AIML) at CVR in Hyderabad."
             },
             {
                 "id": "02",
                 "year": "2023",
-                "description": "Started taking machine learning seriously. Built my first models and spent a lot of time experimenting with TensorFlow and Scikit-learn on classification problems.",
-                "tags": ["Python", "TensorFlow", "Scikit-learn", "ML"]
+                "title": "First ML models",
+                "description": "Trained my first classifiers with TensorFlow and scikit-learn."
             },
             {
                 "id": "03",
                 "year": "2024",
-                "description": "Built a movie recommendation engine. Joined TCS as an intern, building Power BI dashboards and ETL pipelines for service monitoring.",
-                "tags": ["Power BI", "DAX", "TensorFlow", "Flask"]
+                "title": "First internship",
+                "description": "Joined TCS and built Power BI dashboards and ETL pipelines."
             },
             {
                 "id": "04",
                 "year": "2025",
-                "description": "Finished my B.Tech and moved from Hyderabad to Hoboken to start my M.S. in Computer Science at Stevens, focusing on AI and full-stack engineering.",
-                "tags": ["React", "Next.js", "Stevens", "AI Systems"]
+                "title": "Moved to the U.S.",
+                "description": "Finished my B.Tech and started my master's at Stevens in Hoboken."
             },
             {
                 "id": "05",
                 "year": "2026",
-                "description": "Became a teaching assistant for CS 555 (Agile Methods), then spent the summer at JOOLA building AI tools for their Shopify store: a shopping assistant grounded in live store data, a FastAPI recommendation service, and AI workflows for marketing.",
-                "tags": ["OpenAI", "Generative AI", "Agentic AI", "Shopify"]
+                "title": "Building AI products",
+                "description": "Taught at Stevens, built AI tools at JOOLA, shipped EnterpriseIQ, and finished my master's with a 3.97 GPA."
             }
         ]
     },
     "certifications": {
-        "description": "Courses and certificates I've completed in generative AI, data analytics, cybersecurity, and cloud ML.",
+        "description": "Certificates in generative AI, cloud ML, cybersecurity, and data analytics.",
         "items": [
+            {
+                "name": "Google Cybersecurity Certificate",
+                "issuer": "Google",
+                "topics": ["Security Fundamentals", "Threat Analysis", "Network Security"],
+                "url": "https://coursera.org/share/db02ac3f54f9e69cf25b8e7720f69e51"
+            },
+            {
+                "name": "AWS Academy: Machine Learning Foundations",
+                "issuer": "Amazon Web Services",
+                "topics": ["ML Foundations", "Model Training", "Cloud Deployment"],
+                "url": "https://www.credly.com/badges/33da32ed-b249-412e-b0e0-432fc807a6e5/public_url"
+            },
+            {
+                "name": "Gen AI Academy",
+                "issuer": "Hack2skill",
+                "topics": ["Generative AI", "Prompt Engineering", "LLM Applications"],
+                "url": "https://certificate.hack2skill.com/user/genai2/2025H2S04GENAI-A100241"
+            },
             {
                 "name": "Claude Code in Action",
                 "issuer": "Anthropic",
@@ -347,32 +438,15 @@
             },
             {
                 "name": "Deloitte Australia Data Analytics Job Simulation",
-                "issuer": "Deloitte Australia · Forage",
+                "issuer": "Forage",
                 "topics": ["Data Analysis", "Forensic Technology", "Business Insight"]
-            },
-            {
-                "name": "Google Cybersecurity Certificate",
-                "issuer": "Google",
-                "topics": ["Security Fundamentals", "Threat Analysis", "Network Security"]
-            },
-            {
-                "name": "Gen AI Academy",
-                "issuer": "Generative AI Program",
-                "topics": ["Generative AI", "Prompt Engineering", "LLM Applications"]
-            },
-            {
-                "name": "AWS Academy: Machine Learning Foundations",
-                "issuer": "Amazon Web Services",
-                "topics": ["ML Foundations", "Model Training", "Cloud Deployment"]
             }
         ]
     },
     "resume": {
-        "description": "Everything in one PDF: education, experience, projects, skills, and certifications.",
+        "description": "Education, experience, projects, and skills on one page.",
         "file": "/Kadari-Arjun-Reddy-Resume.pdf",
-        "filename": "Kadari-Arjun-Reddy-Resume.pdf",
-        "role_line": "AI/ML Engineer • Full-Stack Developer • Data Analyst",
-        "highlights": ["Python", "TensorFlow", "OpenAI GPT", "React", "Next.js", "Flask", "Power BI", "SQL", "Docker", "AWS"]
+        "filename": "Kadari-Arjun-Reddy-Resume.pdf"
     },
     "assistant": {
         "description": "Ask it anything about my projects, experience, or background. It knows everything on this site.",
@@ -390,10 +464,10 @@
         "error": "Something went wrong reaching the assistant. Try asking again.",
         "suggestions": [
             "What is Arjun working on right now?",
-            "Tell me about the AI Study Buddy",
             "How does EnterpriseIQ keep restricted documents private?",
+            "What did he build at JOOLA?",
+            "Tell me about AI Study Buddy",
             "What is his tech stack?",
-            "What experience does he have?",
             "How can I get in touch?"
         ]
     },
@@ -407,7 +481,7 @@
         "title": "SOCIAL",
         "items": [
             { "label": "GitHub", "href": "https://github.com/arjunreddy0729" },
-            { "label": "LinkedIn", "href": "https://linkedin.com/in/arjun-reddy-95ba4934a" }
+            { "label": "LinkedIn", "href": "https://www.linkedin.com/in/arjunreddykadari" }
         ]
     }
 }

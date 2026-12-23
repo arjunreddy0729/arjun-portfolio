@@ -1,134 +1,78 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { BlurReveal } from "@/components/effects/blur-reveal";
-import { useLanguage } from "@/providers/language-provider";
-import { useState } from "react";
-import { AboutModal } from "@/components/modals/about-modal";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { HangingProfile } from "@/components/widgets/hanging-profile";
+import { useLanguage } from "@/providers/language-provider";
 import type { EducationItem } from "@/types/project";
-import { ChapterLabel } from "@/components/layout/chapter-label";
 
 export default function About() {
     const { content } = useLanguage();
-    const [isOpen, setIsOpen] = useState(false);
+    const { photo, intro, body, education, coursework, coursework_title } = content.about;
 
     return (
-        <section className="w-full container-void bg-background text-foreground overflow-hidden relative">
-            <div className="container mx-auto px-container">
-                <div className="flex flex-col xl:flex-row gap-12 xl:gap-32">
+        <section className="relative w-full overflow-hidden border-t border-border container-void bg-background text-foreground">
+            <div className="container mx-auto grid gap-x-16 gap-y-10 px-container xl:grid-cols-[18.75rem_1fr] xl:gap-x-24">
 
-                    <div className="xl:w-1/4">
-                        <div className="flex flex-col gap-4 sticky top-32">
+                <div>
+                    <SectionHeading chapter="about" title={content.about.title} className="mb-0 md:mb-0" />
+                    <BlurReveal className="mt-10 hidden xl:block">
+                        <HangingProfile photo={photo} name={content.hero.name} caption="AI Engineer" />
+                    </BlurReveal>
+                </div>
 
-                            <BlurReveal>
-                                <ChapterLabel chapter="about" />
-                            </BlurReveal>
+                <div className="flex flex-col gap-14 xl:gap-20 xl:pt-10">
+                    <div className="flex flex-col gap-8">
+                        <BlurReveal className="flex items-start gap-5">
+                            <Image
+                                src={photo}
+                                alt={`${content.hero.name}, smiling, with the New York skyline at night behind`}
+                                width={320}
+                                height={320}
+                                sizes="80px"
+                                className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-20 sm:w-20 xl:hidden"
+                            />
+                            <p className="text-2xl font-light leading-snug tracking-tight sm:text-3xl xl:text-5xl xl:leading-[1.15]">
+                                {intro}
+                            </p>
+                        </BlurReveal>
 
-                            <BlurReveal>
-                                <h2 className="title relative z-10">
-                                    {content.about.title}
-                                </h2>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <div className="mt-8 hidden xl:block">
-                                    <HangingProfile />
-                                </div>
-                            </BlurReveal>
-
-                        </div>
+                        <BlurReveal className="flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-muted-foreground">
+                            {body.map((paragraph: string, index: number) => (
+                                <p key={index}>{paragraph}</p>
+                            ))}
+                        </BlurReveal>
                     </div>
 
-                    <div className="xl:w-3/4 flex flex-col gap-24">
-
-                        <div className="space-y-12">
-
-                            <BlurReveal>
-                                <h3 className="text-3xl md:text-5xl lg:text-6xl font-light leading-[1.1]">
-                                    {content.about.intro}
-                                </h3>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
-                                    {content.about.description}
-                                </p>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <>
-                                    <button
-                                        onClick={() => setIsOpen(true)}
-                                        className="group relative inline-flex cursor-pointer items-center gap-2 text-xl md:text-2xl font-medium py-2"
-                                    >
-                                        <span className="relative z-10 border-b-2 border-foreground/30 pb-1 group-hover:border-foreground transition-all duration-300">
-                                            {content.about.cta}
+                    <div className="grid gap-10 md:grid-cols-2 xl:gap-16">
+                        <BlurReveal className="flex flex-col gap-5">
+                            <h3 className="eyebrow">{content.about.education_title}</h3>
+                            <ul className="flex flex-col divide-y divide-border border-y border-border">
+                                {education.map((item: EducationItem) => (
+                                    <li key={item.school} className="flex flex-col gap-1 py-5">
+                                        <span className="text-lg font-semibold leading-snug">{item.school}</span>
+                                        <span className="text-muted-foreground">{item.degree}</span>
+                                        <span className="mt-1 text-sm text-muted-foreground">
+                                            <span className="font-semibold text-foreground">{item.grade}</span>
+                                            {" · "}
+                                            {item.period}
                                         </span>
-                                        <ArrowRight className="w-6 h-6" />
-                                    </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        </BlurReveal>
 
-                                    <AboutModal open={isOpen} onOpenChange={setIsOpen} />
-                                </>
-                            </BlurReveal>
-
-                        </div>
-
-                        <div className="grid md:grid-cols-2 gap-px bg-border/50 border border-border/50">
-                            {content.about.education.map((item: EducationItem) => (
-                                <BlurReveal key={item.school}>
-                                    <div className="bg-background h-full p-8 xl:p-10 flex flex-col gap-3">
-                                        <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-muted-foreground/60">
-                                            {item.period} · {item.location}
-                                        </span>
-                                        <h4 className="text-2xl font-bold tracking-tight text-foreground leading-tight">
-                                            {item.school}
-                                        </h4>
-                                        <p className="text-muted-foreground">{item.degree}</p>
-                                        <span className="mt-2 w-fit text-xs font-mono uppercase tracking-widest text-foreground border border-border/50 rounded-full px-3 py-1">
-                                            {item.grade}
-                                        </span>
-                                    </div>
-                                </BlurReveal>
-                            ))}
-                        </div>
-
-                        <div className="grid md:grid-cols-2 gap-12 xl:gap-16">
-                            <BlurReveal>
-                                <div className="flex flex-col gap-5">
-                                    <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground">
-                                        {content.about.focus_title}
-                                    </h4>
-                                    <ul className="flex flex-col gap-3">
-                                        {content.about.focus.map((item: string) => (
-                                            <li key={item} className="flex items-center gap-3 text-foreground/80">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-primary/60 shrink-0" />
-                                                {item}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <div className="flex flex-col gap-5">
-                                    <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground">
-                                        {content.about.coursework_title}
-                                    </h4>
-                                    <div className="flex flex-wrap gap-2">
-                                        {content.about.coursework.map((item: string) => (
-                                            <span
-                                                key={item}
-                                                className="text-xs uppercase tracking-wider text-muted-foreground font-medium px-3 py-1.5 rounded-full border border-border/40 bg-secondary/10"
-                                            >
-                                                {item}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </BlurReveal>
-                        </div>
-
+                        <BlurReveal className="flex flex-col gap-5">
+                            <h3 className="eyebrow">{coursework_title}</h3>
+                            <ul className="flex flex-wrap gap-2">
+                                {coursework.map((course: string) => (
+                                    <li key={course} className="rounded-full border border-border px-4 py-2 text-sm text-foreground/85">
+                                        {course}
+                                    </li>
+                                ))}
+                            </ul>
+                        </BlurReveal>
                     </div>
                 </div>
             </div>
