@@ -17,7 +17,7 @@ My portfolio site: the AI products I've built, how they work, and what I measure
 </p>
 
 <p>
-<a href="https://arjun-portfolio-tawny.vercel.app/">🌐 Live Website</a> •
+<a href="https://arjunreddykadari.dev">🌐 Live Website</a> •
 <a href="https://www.linkedin.com/in/arjunreddykadari">LinkedIn</a> •
 <a href="mailto:arjunreddykadari89@gmail.com">Email</a>
 </p>
@@ -88,7 +88,7 @@ variables (or a local `.env.local`) and redeploy. See `.env.example`.
 
 # Live Demo
 
-🌐 **https://arjun-portfolio-tawny.vercel.app/**
+🌐 **https://arjunreddykadari.dev**
 
 ---
 

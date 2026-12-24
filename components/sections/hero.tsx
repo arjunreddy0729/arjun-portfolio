@@ -70,8 +70,8 @@ export default function Hero() {
         <section
             ref={containerRef}
             // --photos is the room the photo strip takes on wide screens. --name-fit is the largest
-            // the name can be without covering it: "ARJUN REDDY" is 6.45 times as wide as its font size.
-            className="sticky top-0 h-screen w-full flex flex-col justify-between bg-background px-container md:px-16 pt-28 pb-12 sm:pt-32 sm:pb-16 2xl:pb-24 short:pb-6 overflow-hidden lg:[--photos:31rem] xl:[--photos:33.5rem] 2xl:[--photos:39rem] [--name-fit:calc((100vw-var(--photos)-4.5rem)/6.45)]"
+            // the name can be without covering it: "ARJUN REDDY" in Inter is 6.65 times as wide as its font size.
+            className="sticky top-0 h-screen w-full flex flex-col justify-between bg-background px-container md:px-16 pt-28 pb-12 sm:pt-32 sm:pb-16 2xl:pb-24 short:pb-6 overflow-hidden lg:[--photos:31rem] xl:[--photos:33.5rem] 2xl:[--photos:39rem] [--name-fit:calc((100vw-var(--photos)-4.5rem)/6.7)]"
             id="home"
         >
             <HyperspaceField />

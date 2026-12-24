@@ -1,5 +1,5 @@
 /** Change this in one place (or set NEXT_PUBLIC_SITE_URL) when the domain changes. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://arjun-portfolio-tawny.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.arjunreddykadari.dev").replace(/\/$/, "");
 
 export const APP_CONFIG = {
     PERSON: "Kadari Arjun Reddy",

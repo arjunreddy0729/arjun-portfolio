@@ -41,6 +41,8 @@
 }
 
 @theme inline {
+  /* Every device gets the same font. Without this, text falls back to whatever each computer has. */
+  --font-sans: var(--font-inter, ui-sans-serif), system-ui, sans-serif;
   --spacing-container: var(--container-spacing);
   --animate-scroll: scroll 60s linear infinite;
   --animate-scroll-fast: scroll 35s linear infinite;
