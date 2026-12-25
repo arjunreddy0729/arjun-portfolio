@@ -99,6 +99,31 @@ export type ProjectItem = {
     case_study: CaseStudy;
 };
 
+/** How a photo is cropped for one frame: the point to keep in view, and how far to zoom in on it. */
+export type PhotoCrop = {
+    at: string;
+    zoom?: number;
+};
+
+export type CourtShot = {
+    src: string;
+    alt: string;
+    /** Taken upright, so it opens taller than the others. */
+    upright?: boolean;
+    /** Crops for the court lying down, the court standing up (phones), and the opened photo. */
+    crop: { wide: PhotoCrop; tall: PhotoCrop; open: PhotoCrop };
+};
+
+/** Photos shown on a pickleball court: four in the service boxes, a fifth in the kitchen. */
+export type CourtGalleryContent = {
+    title: string;
+    note: string;
+    hint: string;
+    hint_touch: string;
+    next: string;
+    shots: CourtShot[];
+};
+
 export type ExperienceItem = {
     id: string;
     role: string;
@@ -113,6 +138,7 @@ export type ExperienceItem = {
     roles?: { title: string; period: string }[];
     points: string[];
     tags: string[];
+    gallery?: CourtGalleryContent;
 };
 
 export type CertificationItem = {

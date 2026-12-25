@@ -277,7 +277,63 @@
                     "**Content tools.** AI workflows that help marketing write for specific customers and for AI search.",
                     "**Reliability and cost.** Model routing, caching, automated tests, and fallbacks for when a model fails."
                 ],
-                "tags": ["Python", "FastAPI", "Shopify APIs", "Retrieval", "Model routing"]
+                "tags": ["Python", "FastAPI", "Shopify APIs", "Retrieval", "Model routing"],
+                "gallery": {
+                    "title": "The summer in *five shots*",
+                    "note": "JOOLA makes pickleball gear, so my photos are on a pickleball court. It's drawn to scale: a service box is 10 by 15 feet, the same shape as a 4 by 6 print.",
+                    "hint": "Hit the ball, click a photo, or use the arrow keys.",
+                    "hint_touch": "Hit the ball or tap a photo.",
+                    "next": "Hit the ball to the next photo",
+                    "shots": [
+                        {
+                            "src": "/internship/paddle-wall.webp",
+                            "alt": "Arjun giving two thumbs up in front of a wall of JOOLA paddles, next to a large JOOLA logo",
+                            "crop": {
+                                "wide": { "at": "50% 60%" },
+                                "tall": { "at": "55% 50%" },
+                                "open": { "at": "50% 50%" }
+                            }
+                        },
+                        {
+                            "src": "/internship/lunch.webp",
+                            "alt": "Arjun and eight others smiling around a long restaurant table covered in food",
+                            "crop": {
+                                "wide": { "at": "50% 100%" },
+                                "tall": { "at": "57.5% 50%" },
+                                "open": { "at": "50% 100%" }
+                            }
+                        },
+                        {
+                            "src": "/internship/four-of-us.webp",
+                            "alt": "Arjun and three others standing arm in arm by a marina at dusk, one of them in a JOOLA T-shirt",
+                            "upright": true,
+                            "crop": {
+                                "wide": { "at": "50% 63%", "zoom": 1.35 },
+                                "tall": { "at": "50% 90%", "zoom": 1.36 },
+                                "open": { "at": "50% 90%" }
+                            }
+                        },
+                        {
+                            "src": "/internship/waterfront.webp",
+                            "alt": "Boats docked in front of glass office buildings under a cloudy sky",
+                            "crop": {
+                                "wide": { "at": "50% 80%" },
+                                "tall": { "at": "42% 50%" },
+                                "open": { "at": "50% 50%" }
+                            }
+                        },
+                        {
+                            "src": "/internship/joola-court.webp",
+                            "alt": "An empty indoor pickleball court in blue, with JOOLA printed on the floor, the net and the boards around it",
+                            "upright": true,
+                            "crop": {
+                                "wide": { "at": "50% 50%" },
+                                "tall": { "at": "50% 68%" },
+                                "open": { "at": "50% 73%" }
+                            }
+                        }
+                    ]
+                }
             },
             {
                 "id": "02",

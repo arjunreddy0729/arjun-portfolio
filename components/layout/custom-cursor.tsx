@@ -33,6 +33,8 @@ export function CustomCursor() {
         };
 
         const isInteractive = (el: HTMLElement): boolean => {
+            // The big inverted dot would cover what's being looked at, like a photo.
+            if (el.closest('[data-cursor="plain"]')) return false;
             const tag = el.tagName.toLowerCase();
             if (tag === "button" || tag === "a" || tag === "input" || tag === "select" || tag === "textarea") return true;
             if (el.closest("button") || el.closest("a")) return true;
