@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { useScroll, useTransform, useMotionTemplate, motion } from "framer-motion";
 import { useLanguage } from "@/providers/language-provider";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ContactModal } from "@/components/modals/contact-modal";
 import dynamic from "next/dynamic";
 
@@ -189,12 +189,12 @@ export default function Hero() {
                         {content.hero.summary}
                     </p>
 
-                    <div className="flex flex-col sm:flex-row flex-wrap sm:items-center gap-4">
+                    <div className="flex flex-wrap items-center gap-3 xl:gap-4">
                         <a
                             href="#projects"
                             data-robot="Yes"
                             onClick={scrollToProjects}
-                            className="w-fit group relative flex h-12 xl:h-16 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-border/50 bg-foreground px-6 xl:px-10 text-background transition-all duration-500 ease-out hover:bg-background hover:border-foreground/30 hover:text-foreground shadow-2xl hover:-translate-y-0.5"
+                            className="w-fit group relative flex h-12 xl:h-16 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-border/50 bg-foreground px-6 xl:px-10 text-background transition-all duration-500 ease-out hover:bg-background hover:border-foreground/30 hover:text-foreground sm:shadow-2xl hover:-translate-y-0.5"
                         >
                             <div className="absolute inset-0 flex h-full w-full justify-center -translate-x-full -skew-x-12 group-hover:duration-1000 group-hover:translate-x-full">
                                 <div className="relative h-full w-8 bg-background/20 dark:bg-foreground/10" />
@@ -206,10 +206,21 @@ export default function Hero() {
                         </a>
 
                         <a
+                            href={content.resume.file}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-fit group relative flex h-12 xl:h-16 items-center justify-center gap-2 xl:gap-3 rounded-full border border-foreground/30 px-5 xl:px-8 text-xs xl:text-base font-semibold tracking-[0.15em] uppercase text-foreground transition-all duration-500 hover:border-foreground/60 hover:bg-foreground/10 backdrop-blur-sm"
+                        >
+                            {content.resume.title}
+                            <span className="sr-only"> (PDF, opens in a new tab)</span>
+                            <ArrowUpRight aria-hidden className="w-3.5 xl:w-5 h-3.5 xl:h-5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </a>
+
+                        <a
                             href="#contact"
                             data-robot="ThumbsUp"
                             onClick={openContact}
-                            className="w-fit group relative flex h-12 xl:h-16 cursor-pointer items-center justify-center px-6 xl:px-10 text-muted-foreground transition-all duration-500 hover:text-foreground hover:bg-secondary/15 rounded-full border border-border sm:border-transparent hover:border-border/30 backdrop-blur-sm"
+                            className="w-fit group relative flex h-12 xl:h-16 cursor-pointer items-center justify-center px-5 xl:px-8 text-muted-foreground transition-all duration-500 hover:text-foreground hover:bg-secondary/15 rounded-full border border-border sm:border-transparent hover:border-border/30 backdrop-blur-sm"
                         >
                             <span className="relative z-10 text-xs xl:text-base font-semibold tracking-[0.15em] uppercase flex items-center gap-2 xl:gap-3">
                                 {content.hero.cta_secondary}

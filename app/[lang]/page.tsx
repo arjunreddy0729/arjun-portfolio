@@ -5,9 +5,8 @@ import Hero from "@/components/sections/hero";
 import Metrics from "@/components/sections/metrics";
 import Projects from "@/components/sections/projects";
 import Experience from "@/components/sections/experience";
-import About from "@/components/sections/about";
 import Stack from "@/components/sections/stack";
-import Roadmap from "@/components/sections/roadmap";
+import About from "@/components/sections/about";
 import Credentials from "@/components/sections/credentials";
 import Assistant from "@/components/sections/assistant";
 import Contact from "@/components/sections/contact";
@@ -52,16 +51,12 @@ export default function Home() {
             <Experience />
           </section>
 
-          <section id="about">
-            <About />
-          </section>
-
           <section id="stack">
             <Stack />
           </section>
 
-          <section id="roadmap">
-            <Roadmap />
+          <section id="about">
+            <About />
           </section>
 
           <section id="certifications">

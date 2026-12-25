@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { PRELOADER_DONE_EVENT } from "@/components/layout/preloader";
@@ -23,7 +23,7 @@ var button=e.target.closest("[data-enter]");
 if(!button||root.dataset.introReady)return;
 root.classList.add("intro-seen");
 try{sessionStorage.setItem("${SEEN_KEY}","1")}catch(e){}
-if(button.dataset.enter==="journey")document.getElementById("roadmap").scrollIntoView();
+if(button.dataset.enter==="journey")document.getElementById("experience").scrollIntoView();
 });
 })()`;
 
@@ -38,6 +38,13 @@ const ANSWER: (string | number)[] = [
     " say", " \u201cI", " don", "\u2019t", " know\u201d", " when", " the", " evidence", " isn", "\u2019t", " there", 2, ",",
     " and", " work", " on", " live", ",", " messy", ",", " real", "-world", " data", 3, ".",
 ];
+
+/** The tokens of each word, so a line never starts with a citation or a comma. */
+const WORDS = ANSWER.reduce<number[][]>((words, token, index) => {
+    if (index === 0 || String(token).startsWith(" ")) words.push([]);
+    words[words.length - 1].push(index);
+    return words;
+}, []);
 
 const SOURCES = [
     "M.S. Computer Science \u00b7 Stevens Institute of Technology",
@@ -100,7 +107,7 @@ export function TokenIntro() {
         window.setTimeout(() => {
             setPhase("done");
             if (destination === "journey") {
-                document.getElementById("roadmap")?.scrollIntoView({ behavior: "smooth" });
+                document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
             }
         }, LEAVE_MS);
     }, []);
@@ -167,6 +174,28 @@ export function TokenIntro() {
     if (phase === "done") return null;
     const leaving = phase === "leaving";
 
+    const renderToken = (index: number) => {
+        const token = ANSWER[index];
+        return (
+            <span key={index} className="intro-token" style={{ animationDelay: `${ANSWER_AT + index * TOKEN_MS}ms` }}>
+                {typeof token === "string" ? (
+                    token.trimStart()
+                ) : (
+                    <span
+                        onMouseEnter={() => setActiveSource(token)}
+                        onMouseLeave={() => setActiveSource(null)}
+                        className={cn(
+                            "ml-[0.12em] mr-[0.06em] inline-flex align-[0.9em] md:align-[1.5em] max-lg:short:align-[0.9em] h-[1.25em] min-w-[1.25em] cursor-help items-center justify-center rounded-full px-[0.3em] font-mono text-[max(0.36em,0.7rem)] font-semibold leading-none transition-colors duration-200",
+                            activeSource === token ? "bg-white text-black" : "bg-white/15 text-white/85",
+                        )}
+                    >
+                        {token}
+                    </span>
+                )}
+            </span>
+        );
+    };
+
     return (
         <div
             role="dialog"
@@ -209,27 +238,11 @@ export function TokenIntro() {
 
                     {/* The answer, streamed token by token. */}
                     <p aria-hidden className="text-2xl sm:text-3xl md:text-[2.6rem] max-lg:short:text-2xl font-semibold leading-[1.25] tracking-tight text-white">
-                        {ANSWER.map((token, index) => (
-                            <span
-                                key={index}
-                                className="intro-token whitespace-pre-wrap"
-                                style={{ animationDelay: `${ANSWER_AT + index * TOKEN_MS}ms` }}
-                            >
-                                {typeof token === "string" ? (
-                                    token
-                                ) : (
-                                    <span
-                                        onMouseEnter={() => setActiveSource(token)}
-                                        onMouseLeave={() => setActiveSource(null)}
-                                        className={cn(
-                                            "ml-[0.12em] mr-[0.06em] inline-flex align-[0.9em] md:align-[1.5em] max-lg:short:align-[0.9em] h-[1.25em] min-w-[1.25em] cursor-help items-center justify-center rounded-full px-[0.3em] font-mono text-[max(0.36em,0.7rem)] font-semibold leading-none transition-colors duration-200",
-                                            activeSource === token ? "bg-white text-black" : "bg-white/15 text-white/85",
-                                        )}
-                                    >
-                                        {token}
-                                    </span>
-                                )}
-                            </span>
+                        {WORDS.map((word, i) => (
+                            <Fragment key={word[0]}>
+                                {i > 0 && " "}
+                                <span className="whitespace-nowrap">{word.map(renderToken)}</span>
+                            </Fragment>
                         ))}
                     </p>
 

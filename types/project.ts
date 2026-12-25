@@ -166,10 +166,3 @@ export type SkillGroup = {
     title: string;
     items: { name: string; used_in: number[] }[];
 };
-
-export type RoadmapItem = {
-    id: string;
-    year: string;
-    title: string;
-    description: string;
-};

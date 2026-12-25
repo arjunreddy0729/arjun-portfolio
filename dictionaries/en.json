@@ -2,9 +2,8 @@
     "chapters": {
         "projects": "Selected work",
         "experience": "Where I've worked",
-        "about": "Who I am",
         "stack": "What I work with",
-        "roadmap": "How I got here",
+        "about": "Who I am",
         "certifications": "Certificates & resume",
         "assistant": "Ask me anything",
         "contact": "Say hello"
@@ -13,9 +12,8 @@
         "home": "Home",
         "projects": "Projects",
         "experience": "Experience",
-        "about": "About",
         "stack": "Stack",
-        "roadmap": "Roadmap",
+        "about": "About",
         "certifications": "Certificates",
         "assistant": "Ask AI",
         "contact": "Contact"
@@ -53,9 +51,6 @@
     },
     "experience": {
         "title": "Experience"
-    },
-    "roadmap": {
-        "title": "Roadmap"
     },
     "certifications": {
         "title": "Certificates",

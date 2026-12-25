@@ -6,9 +6,8 @@ import { useLanguage } from "@/providers/language-provider";
 const CHAPTERS = [
     "projects",
     "experience",
-    "about",
     "stack",
-    "roadmap",
+    "about",
     "certifications",
     "assistant",
     "contact",

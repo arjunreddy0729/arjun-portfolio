@@ -82,10 +82,6 @@ export function buildKnowledgeBase(): string {
     );
 
     sections.push(
-        `TIMELINE\n${content.roadmap.items.map((item) => `- ${item.year}: ${item.title}. ${item.description}`).join('\n')}`,
-    );
-
-    sections.push(
         `GRADUATE COURSEWORK\n${content.about.coursework.join(', ')}`,
     );
 
@@ -202,7 +198,7 @@ const INTENTS: Intent[] = [
     {
         keywords: ['resume', 'cv', 'download'],
         answer: () =>
-            `Arjun's resume is in the Certificates section of this site (${content.resume.filename}). It covers his education, experience, projects, and skills on one page.`,
+            `The Resume button at the top of this site opens Arjun's resume, and you can download it in the Certificates section. It covers his education, experience, projects, and skills on one page.`,
     },
     {
         keywords: ['hire', 'hiring', 'available', 'availability', 'opportunit', 'looking for', 'open to'],

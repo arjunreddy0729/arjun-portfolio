@@ -431,41 +431,6 @@
         "also_title": "Also comfortable with",
         "also": ["Java", "TensorFlow", "scikit-learn", "OpenCV", "Pandas", "NumPy", "Flask", "Node.js", "MySQL", "MongoDB", "AWS", "Git"]
     },
-    "roadmap": {
-        "description": "How I got here, one year at a time.",
-        "items": [
-            {
-                "id": "01",
-                "year": "2021",
-                "title": "Learned to code",
-                "description": "Started my B.Tech in Computer Science (AIML) at CVR in Hyderabad."
-            },
-            {
-                "id": "02",
-                "year": "2023",
-                "title": "First ML models",
-                "description": "Trained my first classifiers with TensorFlow and scikit-learn."
-            },
-            {
-                "id": "03",
-                "year": "2024",
-                "title": "First internship",
-                "description": "Joined TCS and built Power BI dashboards and ETL pipelines."
-            },
-            {
-                "id": "04",
-                "year": "2025",
-                "title": "Moved to the U.S.",
-                "description": "Finished my B.Tech and started my master's at Stevens in Hoboken."
-            },
-            {
-                "id": "05",
-                "year": "2026",
-                "title": "Building AI products",
-                "description": "Taught at Stevens, built AI tools at JOOLA, shipped EnterpriseIQ, and finished my master's with a 3.97 GPA."
-            }
-        ]
-    },
     "certifications": {
         "description": "Certificates in generative AI, cloud ML, cybersecurity, and data analytics.",
         "items": [
