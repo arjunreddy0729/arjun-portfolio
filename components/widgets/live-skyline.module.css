@@ -1,0 +1,159 @@
+/*
+ * The end of the page is the edge of the river. The sky takes a share of the
+ * screen, and the river is as tall as the words that stand on it.
+ */
+
+.frame {
+  --sky: clamp(14rem, min(12.5rem + 15vw, 62svh), 40rem);
+  /* Open water between the far shore and the first word, where the towers are mirrored. */
+  --open-water: clamp(5.5rem, 4rem + 5vw, 9.5rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.drawn {
+  opacity: 1;
+}
+
+.water {
+  margin-top: var(--sky);
+  height: var(--open-water);
+}
+
+/*
+ * Dusk, standing still: what you see until the live picture is ready, and
+ * instead of it in browsers that can't draw it. The outline comes from the
+ * same script as the city, and stands exactly where the city will.
+ */
+.still {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    transparent,
+    #1b2a63 calc(var(--sky) * 0.3),
+    #51437f calc(var(--sky) * 0.72),
+    #c56f69 var(--sky),
+    #4a3a63 var(--sky),
+    #101736 calc(var(--sky) + var(--open-water))
+  );
+  transition: opacity 0.4s ease 0.9s;
+}
+
+.still::before {
+  --tower: calc(var(--sky) * 0.74);
+  content: "";
+  position: absolute;
+  top: calc(var(--sky) - var(--tower));
+  /* One World Trade Center is 1336 to the right in the outline, which is 2496 wide and 300 tall. */
+  left: calc(63.3% - 20px - var(--tower) * 1336 / 300);
+  width: calc(var(--tower) * 2496 / 300);
+  height: var(--tower);
+  background: url("../effects/skyline/outline.svg") 0 0 / 100% 100% no-repeat;
+}
+
+.gone {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------ the slider */
+
+.day {
+  --thumb: 1.375rem;
+  --night: color-mix(in oklch, var(--foreground) 32%, transparent);
+  --light: color-mix(in oklch, var(--foreground) 90%, transparent);
+  /* The middle of the knob never reaches the ends of the line, so the marks don't either. */
+  --rise: calc(var(--thumb) / 2 + var(--sunrise) * (100% - var(--thumb)));
+  --set: calc(var(--thumb) / 2 + var(--sunset) * (100% - var(--thumb)));
+  --line: linear-gradient(90deg, var(--night) var(--rise), var(--light) var(--rise) var(--set), var(--night) var(--set));
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.day input {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.day input:active {
+  cursor: grabbing;
+}
+
+.day input:focus-visible {
+  outline: 2px solid color-mix(in oklch, var(--foreground) 60%, transparent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* The part of the line between sunrise and sunset is daylight. */
+.day input::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--line);
+}
+
+.day input::-moz-range-track {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--line);
+}
+
+.day input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((0.25rem - var(--thumb)) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--foreground);
+  box-shadow: 0 0 0 5px rgb(0 0 0 / 0.28);
+}
+
+.day input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--foreground);
+  box-shadow: 0 0 0 5px rgb(0 0 0 / 0.28);
+}
+
+.sunrise,
+.sunset {
+  position: absolute;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: color-mix(in oklch, var(--foreground) 82%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sunrise {
+  left: var(--rise);
+}
+
+.sunset {
+  left: var(--set);
+}

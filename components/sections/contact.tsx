@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ActionLink } from "@/components/widgets/action-link";
+import { LiveSkyline } from "@/components/widgets/live-skyline";
 import { useLanguage } from "@/providers/language-provider";
 
 type SocialLink = { label: string; href: string };
@@ -21,15 +22,17 @@ export default function Contact() {
                 </SectionHeading>
 
                 <BlurReveal>
-                    <dl className="mb-12 border-t border-border xl:mb-16">
+                    <dl className="border-t border-border">
                         <Row label={contact.send_email} value={contact.email} href={`mailto:${contact.email}`} />
                         <Row label={contact.direct_line} value={contact.phone} href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} />
                         <Row label={contact.based_in} value={contact.location} />
                     </dl>
                 </BlurReveal>
+            </div>
 
-                <footer className="flex flex-col-reverse justify-between gap-8 pb-12 md:flex-row md:items-center">
-                    <p className="text-sm text-muted-foreground">
+            <LiveSkyline>
+                <footer className="mt-12 flex flex-col-reverse justify-between gap-8 border-t border-border py-8 md:flex-row md:items-center">
+                    <p className="text-sm text-foreground/80">
                         © {new Date().getFullYear()} {content.hero.name}. {contact.all_rights_reserved}
                     </p>
                     <div className="flex flex-wrap gap-3">
@@ -41,7 +44,7 @@ export default function Contact() {
                         ))}
                     </div>
                 </footer>
-            </div>
+            </LiveSkyline>
         </section>
     );
 }

@@ -181,6 +181,8 @@ export default function HyperspaceField() {
             near: 0.1,
             far: DEPTH + 10,
             maxDpr: 1.5,
+            // The hero is pinned, so the rest of the page slides over it. A bit more than one screen, for phones whose address bar moves.
+            isCovered: () => window.scrollY > window.innerHeight * 1.2,
             onResize: (width, height) => {
                 uniforms.uAspect.value = width / height;
                 uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 1.5);

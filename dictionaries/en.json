@@ -79,5 +79,67 @@
         "all_rights_reserved": "All rights reserved.",
         "modal_title": "Let's Connect",
         "modal_description": "Send me a message and I'll get back to you as soon as possible."
+    },
+    "skyline": {
+        "title": "The view from Jersey City",
+        "picture": "Lower Manhattan across the Hudson, drawn in the light and the weather of the time shown below.",
+        "note": "Drawn from real data:",
+        "sources": [
+            {
+                "what": "buildings from",
+                "link": "OpenStreetMap",
+                "href": "https://www.openstreetmap.org/copyright"
+            },
+            {
+                "what": "weather from",
+                "link": "Open-Meteo",
+                "href": "https://open-meteo.com/"
+            },
+            {
+                "what": "stars from the",
+                "link": "Hipparcos catalogue",
+                "href": "https://www.cosmos.esa.int/web/hipparcos"
+            }
+        ],
+        "hint": "Drag to see the rest of today.",
+        "slider": "Time of day",
+        "play": "Play the day",
+        "back": "Back to now",
+        "sunrise": "Sunrise",
+        "sunset": "Sunset",
+        "now": "right now",
+        "yesterday": "yesterday",
+        "earlier": "earlier today",
+        "later": "later today",
+        "weather": {
+            "0": "Clear",
+            "1": "Mostly clear",
+            "2": "Partly cloudy",
+            "3": "Cloudy",
+            "45": "Foggy",
+            "48": "Freezing fog",
+            "51": "Light drizzle",
+            "53": "Drizzle",
+            "55": "Heavy drizzle",
+            "56": "Freezing drizzle",
+            "57": "Freezing drizzle",
+            "61": "Light rain",
+            "63": "Rain",
+            "65": "Heavy rain",
+            "66": "Freezing rain",
+            "67": "Freezing rain",
+            "71": "Light snow",
+            "73": "Snow",
+            "75": "Heavy snow",
+            "77": "Light snow",
+            "80": "Light showers",
+            "81": "Showers",
+            "82": "Heavy showers",
+            "85": "Snow showers",
+            "86": "Heavy snow",
+            "95": "Thunderstorms",
+            "96": "Thunderstorms",
+            "99": "Thunderstorms"
+        }
     }
 }

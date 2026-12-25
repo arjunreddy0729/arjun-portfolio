@@ -16,6 +16,12 @@ export type StageOptions = {
     maxDpr?: number;
     /** Worth enabling for meshes; point clouds don't need it. */
     antialias?: boolean;
+    /** For scenes too heavy to draw without one. They get their fallback instead. */
+    needsGraphicsChip?: boolean;
+    /** Roughly how many pictures a second are enough. Fast screens then skip some, which saves battery. */
+    maxFps?: number;
+    /** For a canvas that stays on screen underneath something else, which the browser doesn't notice. */
+    isCovered?: () => boolean;
     onFrame: (frame: FrameInfo) => void;
     onResize?: (width: number, height: number) => void;
 };
@@ -42,6 +48,7 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions): S
             alpha: true,
             antialias: options.antialias ?? false,
             powerPreference: "high-performance",
+            failIfMajorPerformanceCaveat: options.needsGraphicsChip ?? false,
         });
     } catch {
         return null;
@@ -82,6 +89,11 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions): S
 
     const loop = (now: number) => {
         frameId = requestAnimationFrame(loop);
+        if (options.isCovered?.()) {
+            last = 0;
+            return;
+        }
+        if (options.maxFps && now - last < 1000 / options.maxFps - 6) return;
         const dt = last === 0 ? 0 : Math.min((now - last) / 1000, 1 / 20);
         last = now;
         elapsed += dt;

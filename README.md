@@ -42,6 +42,8 @@ covers the problem, the design, the results, and what it doesn't do yet.
 - The same question asked by two people in EnterpriseIQ, using results recorded from the live demo
 - A skills list you can filter by the project or job where each one was used
 - An AI assistant that answers questions about my work
+- The view from Jersey City at the end of the page: Lower Manhattan in 3D with the sun, moon, stars,
+  and weather there are right now, and a slider that moves through the day
 - Three.js hyperspace hero, light and dark themes, and reduced-motion support
 - Link previews, sitemap, and structured data for search engines
 
@@ -62,6 +64,23 @@ It runs in two modes:
 
 To enable the Claude-backed mode, add `ANTHROPIC_API_KEY` to your Vercel project environment
 variables (or a local `.env.local`) and redeploy. See `.env.example`.
+
+---
+
+# Skyline Data
+
+The skyline is drawn in the browser from open data:
+
+- **Buildings:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the
+  Open Database License. That also covers `city.json` and `outline.svg`, which are made from it
+- **Weather:** [Open-Meteo](https://open-meteo.com/), CC BY 4.0, cached for 15 minutes by
+  `/api/weather`. It needs no key
+- **Stars:** the [Hipparcos catalogue](https://www.cosmos.esa.int/web/hipparcos) from the European
+  Space Agency
+- **Sun and moon:** worked out in `lib/sky.ts`
+
+When the skyline changes, `node scripts/build-skyline.mjs` downloads the buildings again and rewrites
+the files in `components/effects/skyline`.
 
 ---
 
